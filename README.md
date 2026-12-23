@@ -1,0 +1,32 @@
+# B 面 · 试听室
+
+[打开试听室](https://starfalll521.github.io/b-side/)　·　[博客](https://starfalll521.github.io/b-side/blog/)　·　[资源库](https://starfalll521.github.io/b-side/library/)　·　[作品](https://starfalll521.github.io/b-side/works/)　·　[关于我](https://starfalll521.github.io/b-side/about/)
+
+[![唱片店里的四人，前景是转动的黑胶唱片](assets/booth.webp)](https://starfalll521.github.io/b-side/)
+
+一间可以逛的唱片店，也是一本个人杂志。点一下黑胶放首歌，选一个人物走进她的章节。想把四幕从头看到尾，可以点右下角的「连播四幕」。
+
+## 可以试试
+
+- **纸飞机**　翻开一篇手记，复制文章链接，分享给朋友。
+- **耳机**　在资源库搜「白发」，打开「腾空动作分镜」，挑一帧做成海报。
+- **滑板**　调网点、换油墨，保存 PNG。也能在八拍鼓机里编一段节奏。
+- **紫辫**　翻开建站手记，写一张雨中的明信片。
+
+首页左上角的标志可以返回唱片店。支持键盘操作、手机竖屏和减少动效。
+
+## 运行与编辑
+
+这是 GitHub Pages 上的静态展示版。克隆仓库后，在仓库根目录运行 `python -m http.server 8080 --bind 127.0.0.1`，打开 [本机预览](http://127.0.0.1:8080/)。
+
+网站标题、版面和对话框写在 `index.html`。修改它后，运行 `node scripts/entries.cjs`，同步生成四个栏目入口。文章和人物资料在 `content.js`，分镜动画在 `motion.js`，作品制作工具在 `studio.js`。站内资源路径支持项目子目录。
+
+## 音乐与数据
+
+随身听自带四段为本站合成的器乐短曲，也能播放访客选择的本地音频。QQ 音乐链接在新标签页打开官网。公开版没有会员登录服务，站内不会索要 QQ 账号或扫码授权。
+
+访客添加的收藏保存在自己的浏览器中。清空站点数据会移除这些收藏。明信片在当前页面合成，需自行保存和转发。
+
+## 素材
+
+角色与场景使用 AI 辅助创作，动效由分镜、Canvas 和页面交互共同完成。动画使用 [GSAP 与 ScrollTrigger](https://gsap.com/)，保留原库许可声明。字体使用 [Anton](assets/anton-LICENSE.txt) 和 [Barlow Condensed](assets/barlow-condensed-LICENSE.txt)，许可文件随字体一同存放。

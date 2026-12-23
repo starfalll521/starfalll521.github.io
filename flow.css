@@ -1,0 +1,177 @@
+.action-stage{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.action-stage[hidden],.character[hidden],.courier[hidden]{display:none}
+.character .sprite img{transform:translate(0,-50%)}
+.courier{height:auto;max-width:none}
+/* The cover has one primary gesture. Reading & watching are separate routes. */
+:is(#hero,.leaf-hero) :is(#read-in-order,.leaf-read-in-order){isolation:isolate;gap:14px;min-height:62px;padding:.69em 1.18em;line-height:1;pointer-events:auto;background:var(--ink);color:#fff;letter-spacing:.045em}
+:is(#read-in-order,.leaf-read-in-order) .cue-lines{display:grid;gap:.33em;text-align:left}
+:is(#read-in-order,.leaf-read-in-order) .cue-lines>span{font-size:.78em;color:var(--accent);font-weight:800;letter-spacing:.066em}
+:is(#read-in-order,.leaf-read-in-order) .cue-lines strong{font-size:1.1em}
+:is(#hero,.leaf-hero) :is(#read-in-order,.leaf-read-in-order) .wheel-sign{width:1.55em;height:2.29em;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;overflow:visible}
+:is(#hero,.leaf-hero) :is(#read-in-order,.leaf-read-in-order) .fold-icon{width:2.24em;height:2em;stroke:var(--ink);stroke-width:1;fill:var(--accent);transition:transform .3s var(--e);overflow:visible}
+:is(#hero,.leaf-hero) :is(#read-in-order,.leaf-read-in-order):hover .fold-icon{transform:translate(4px,-4px) rotate(6deg)}
+:is(#hero,.leaf-hero) :is(#read-in-order,.leaf-read-in-order):hover .wheel-sign{transform:none}
+.roll-dot{animation:wheel-cue 1.84s ease-in-out infinite;stroke:#fff;stroke-width:3}
+.roll-tail{animation:wheel-tail 1.84s ease-in-out infinite}
+@keyframes wheel-cue{0%,80%,100%{transform:translateY(-2px);opacity:.3}15%{transform:translateY(1px);opacity:1}55%{transform:translateY(8px);opacity:1}73%{transform:translateY(9px);opacity:0}}
+@keyframes wheel-tail{0%,18%,85%,100%{transform:translateY(-1px)}53%{transform:translateY(3px)}}
+:is(#hero,.leaf-hero) .direct-entry{pointer-events:auto;display:flex;align-items:center;position:relative;isolation:isolate;white-space:nowrap;gap:.55em;min-height:44px;font-size:clamp(.91rem,1.09vw,1.22rem);font-weight:850}
+.direct-entry:after{content:"";z-index:-1;background:var(--accent);height:.52em;position:absolute;inset:54% 17% auto -3%;transform:skewX(-14deg);transform-origin:left;transition:transform .24s var(--e)}
+.direct-entry svg{width:1.32em;height:1.32em;stroke:currentColor;stroke-width:2.1;transition:transform .21s var(--e)}
+.direct-entry:hover svg{transform:translateX(3px)}
+.direct-entry:hover:after{transform:skewX(-14deg) scaleY(1.85)}
+.dispatch :is(#play-all,.leaf-play-all){font:inherit;height:100%;gap:.48em;flex:none}
+.dispatch :is(#play-all,.leaf-play-all) i{width:1.7em;height:1.7em;border-width:1.4px}
+.dispatch :is(#play-all,.leaf-play-all) svg{fill:currentColor;width:1em;height:1em}
+.dispatch :is(#play-all,.leaf-play-all):after{inset:54% -.15em auto 31%;height:.58em}
+.dispatch :is(#watch-film,.leaf-watch-film){height:100%;font-size:inherit;flex:none;min-height:32px}
+.dispatch :is(#watch-film,.leaf-watch-film)>span{border-right:1px solid #18131d45;padding-right:clamp(12px,1.3vw,22px)}
+.touch-text{display:none}
+.animated-edition .take-strip button{padding:0 .91em;gap:.44em;font-size:.94rem}
+.animated-edition .take-strip button:not(.cue-music) i{background:none;position:relative;width:auto;height:auto;display:block;font:400 1.06em/1 "Anton",Impact,sans-serif;letter-spacing:.048em;color:var(--key);transform:skewX(-8deg)}
+.animated-edition .take-strip button:is([aria-current=true],:hover,:focus-visible) i{color:currentColor}
+.reel .take-strip button:before{border-bottom:2px solid var(--key)}
+.reel .jump-cue{gap:.71em;padding-inline:1.35em}
+.reel .jump-cue svg{width:1.25em;height:1.25em;stroke:currentColor;stroke-width:2.5;fill:none}
+.reel[data-controls] .film-controls>.take-hint{pointer-events:none}
+.take-hint{display:flex;align-items:center;gap:.72em;font-size:clamp(.88rem,1.04vw,1.16rem);font-weight:850;text-shadow:0 1px 4px #0d0913,1px 1px 8px #0d091366;white-space:nowrap}
+.take-hint .little-arrow,.next-take .little-arrow{font:900 1.4em/1 var(--sans);display:inline-block;color:var(--key,var(--accent));animation:wheel-tail 1.59s ease-in-out infinite}
+.take-hint .count{font:400 1.2em/1 Anton,Impact,sans-serif;color:var(--accent);transform:skewX(-7deg)}
+.take-hint .count small{font-size:.84em;opacity:.86;color:white}
+.reel .safe-edge{background:linear-gradient(0deg,rgba(11,8,22,.71),transparent 21%)}
+.reel .film-controls{bottom:4.25%}
+.animated-edition .film-controls .film-track{margin-inline:.27em}
+.next-take{color:inherit;min-height:44px;font-size:clamp(.93rem,1.09vw,1.15rem);font-weight:660;display:flex;gap:.82em;align-items:center}
+.next-take strong{background:var(--key);padding:6px 14px;color:#141319;transform:skewX(-9deg);font-size:.95em}
+.next-take:hover strong,.next-take:focus-visible strong{outline:2px solid;outline-offset:2px}
+.chapter .handoff{justify-content:space-between;gap:.75em;flex-wrap:wrap}
+.chapter .catalog-foot>.next-take{margin-left:auto}
+.chapter .catalog-foot a{margin-left:1em}
+.print-edition .take-hint,.print-edition .next-take,.print-edition :is(#hero,.leaf-hero) :is(#read-in-order,.leaf-read-in-order),.print-edition .dispatch :is(#play-all,.leaf-play-all),.print-edition .dispatch :is(#watch-film,.leaf-watch-film){display:none}
+.print-edition :is(#hero,.leaf-hero) .direct-entry{background:var(--ink);color:white;padding:.6em 1em;box-shadow:4px 4px var(--accent)}
+.print-edition .direct-entry:after{display:none}
+@media(pointer:coarse),(max-aspect-ratio:4/5) and (max-width:680px){
+ .wheel-text{display:none}
+ .touch-text{display:inline}
+ :is(#hero,.leaf-hero) :is(#read-in-order,.leaf-read-in-order) .wheel-sign{display:none}
+}
+@media(max-width:1040px){
+ :is(#hero,.leaf-hero) :is(#read-in-order,.leaf-read-in-order){gap:9px;padding:.69em .86em;min-height:55px}
+ :is(#hero,.leaf-hero) :is(#read-in-order,.leaf-read-in-order) .fold-icon{width:1.82em}
+ :is(#hero,.leaf-hero) .cover-actions{gap:20px}
+ .take-hint{gap:.48em;font-size:.87rem}
+ .reel .jump-cue{padding-inline:1.04em}
+ .animated-edition .take-strip button{padding:0 .77em}
+}
+@media(max-width:860px){
+ :is(#hero,.leaf-hero) :is(#read-in-order,.leaf-read-in-order) .fold-icon{display:none}
+ :is(#hero,.leaf-hero) .direct-entry{font-size:.92rem}
+ .take-hint{font-size:.83rem}
+ .chapter .catalog-foot>.next-take{margin-left:0}
+ .chapter .catalog-foot a{margin-left:auto}
+}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+ .reel .film-controls{bottom:3.55%;gap:3.4vw}
+ .take-hint{position:absolute;left:50%;bottom:calc(100% + 7px);transform:translateX(-50%);font-size:.866rem;gap:.66em;background:#100e19e8;color:#fff;padding:7px 15px;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+
+ .reel .film-track .key-word{display:none}
+ .frame-3 .take-hint,.frame-2 .take-hint,.frame-1 .take-hint{left:-2px;transform:none;clip-path:polygon(0 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+ .reel .reprise,.reel .jump-cue{font-size:.86rem;gap:.53em;min-height:42px;min-width:auto;padding:.62em .96em}
+ .animated-edition .take-strip button{padding:0 .76em;font-size:.85rem;height:39px;gap:.37em}
+ .animated-edition .take-strip button:not(.cue-music) i{font-size:1.07em}
+ .reel .take-strip .cue-music{padding:0;width:39px;margin-left:5px}
+ .dispatch :is(#watch-film,.leaf-watch-film)>span{padding-right:.85em;gap:4px}
+}
+@media(max-width:760px) and (min-height:521px){
+ :is(#hero,.leaf-hero) .cover-actions{align-items:flex-start;flex-direction:column;gap:8px}
+ :is(#hero,.leaf-hero) :is(#read-in-order,.leaf-read-in-order){font-size:.913rem;min-height:48px;gap:.7em;padding:.57em .93em;box-shadow:4px 4px var(--accent)}
+ :is(#hero,.leaf-hero) :is(#read-in-order,.leaf-read-in-order) .cue-lines strong{font-size:1.04em}
+ :is(#hero,.leaf-hero) :is(#read-in-order,.leaf-read-in-order) .fold-icon{display:block;width:1.85em}
+ :is(#hero,.leaf-hero) .direct-entry{font-size:.924rem;min-height:38px;line-height:1;gap:.52em}
+ .dispatch .wrap{gap:10px}
+}
+@media(max-width:600px){
+ .chapter .handoff,.chapter .catalog-foot{row-gap:.5rem}
+ .next-take{font-size:.848rem;gap:.46em}
+ .next-take strong{padding:5px 8px}
+ .dispatch :is(#watch-film,.leaf-watch-film)>span{font-size:.806rem}
+}
+@media(max-width:515px){
+ .chapter .handoff,.chapter .catalog-foot{align-items:center;justify-content:space-between;row-gap:.48em}
+ .chapter .catalog-foot>.next-take{order:3;flex-basis:100%;margin-top:4px}
+ .chapter .catalog-foot a{margin-left:auto}
+ .chapter .handoff a{font-size:.808rem;gap:5px}
+ .chapter .handoff .mark{width:1.72em;height:1.72em}
+ .dispatch .latest{font-size:.78rem}
+ .dispatch :is(#watch-film,.leaf-watch-film)>span{border:0;padding:0}
+ .dispatch :is(#play-all,.leaf-play-all){font-size:.814rem}
+ .animated-edition .take-strip button{padding:0 .672em}
+}
+@media(max-width:420px){
+ .animated-edition .take-strip button{padding:0 .68em;gap:.35em;font-size:.787rem}
+ .reel .take-strip .cue-music{width:34px;margin-left:3px}
+ :is(#hero,.leaf-hero) .direct-entry{min-height:35px;font-size:.838rem}
+ :is(#hero,.leaf-hero) .cover-actions{gap:6px}
+ :is(#hero,.leaf-hero) :is(#read-in-order,.leaf-read-in-order){padding:.5em .8em}
+ .dispatch .wrap{width:91%;gap:8px}
+ .dispatch .new-tag{display:none}
+ .reel .reprise,.reel .jump-cue{font-size:.823rem;gap:.43em;padding-inline:.8em}
+}
+@media(max-width:364px){
+ .animated-edition .take-strip button{padding:0 .61em;font-size:.778rem}
+ .reel .take-strip button[aria-current=true] i{display:none}
+ .reel .take-hint{padding:6px 10px;gap:5px}
+ :is(#hero,.leaf-hero) :is(#read-in-order,.leaf-read-in-order){padding:.43em .74em;gap:.5em;font-size:.85rem}
+ .reel .jump-cue svg{display:none}
+ .dispatch :is(#watch-film,.leaf-watch-film)>span,.dispatch :is(#play-all,.leaf-play-all){font-size:.776rem}
+ .take-hint{font-size:.8rem}
+}
+@media(max-height:520px){
+ :is(#hero,.leaf-hero) .cover-actions{flex-direction:row;align-items:center;gap:16px}
+ :is(#hero,.leaf-hero) :is(#read-in-order,.leaf-read-in-order){min-height:37px;gap:9px;font-size:.83rem;padding:.43em .8em}
+ :is(#hero,.leaf-hero) :is(#read-in-order,.leaf-read-in-order) .fold-icon,:is(#hero,.leaf-hero) :is(#read-in-order,.leaf-read-in-order) .wheel-sign{display:none}
+ :is(#hero,.leaf-hero) .direct-entry{min-height:39px;font-size:.796rem}
+ .reel .film-controls{bottom:4.1%;gap:2.4vw}
+ .reel .reprise,.reel .jump-cue{min-height:36px;padding:.45em .84em;font-size:.812rem}
+ .animated-edition .take-strip button{height:35px;font-size:.812rem}
+ .take-hint{font-size:.76rem}
+}
+@media(max-height:520px) and (min-width:581px){
+ .take-hint{position:static;transform:none;background:none;clip-path:none;padding:0}
+ .reel .take-strip .cue-music{padding:0}
+}
+@media(prefers-reduced-motion:reduce){.little-arrow,.roll-dot,.roll-tail{animation:none!important}}
+
+#frame-picker.live-plate{padding:4px 12px;gap:11px;align-items:center}
+.live-plate span,.live-plate button{flex:none;font-size:.86rem;font-weight:760;white-space:nowrap}
+.live-plate button{padding:0 9px;min-height:28px;height:100%;color:var(--paint);border-left:1px solid #fff3}
+.live-plate output{min-width:47px;text-align:right}
+@media(max-width:450px){
+ #frame-picker.live-plate{padding:2px 9px;gap:7px}
+ .live-plate button{padding-inline:5px;font-size:.8rem}
+ .live-plate span{font-size:.8rem}
+}
+
+:is(#hero,.leaf-hero) :is(#read-in-order,.leaf-read-in-order):hover,:is(#hero,.leaf-hero) :is(#read-in-order,.leaf-read-in-order):hover .cue-lines>span{color:var(--ink)}
+:is(#hero,.leaf-hero) :is(#read-in-order,.leaf-read-in-order):hover .wheel-sign{stroke:var(--ink)}
+:is(#hero,.leaf-hero) :is(#read-in-order,.leaf-read-in-order):hover .fold-icon{stroke:var(--ink);fill:var(--ink)}
+:is(#hero,.leaf-hero) :is(#read-in-order,.leaf-read-in-order):hover .roll-dot{stroke:var(--ink)}
+
+.cover-performer{display:none}
+:is(#hero,.leaf-hero).one-take[data-person="0"] .cover-performer{
+ position:absolute;inset:0;display:block;object-fit:contain;object-position:center;width:100%;height:100%;
+ filter:drop-shadow(2px 2px #fff) drop-shadow(-2px -2px #fff) drop-shadow(2px 2px 0 var(--ink))
+}
+:is(#hero,.leaf-hero).one-take[data-person="0"] :is(#pose,.leaf-pose),:is(#hero,.leaf-hero).one-take.leaving-cover[data-person="0"] .cover-performer{visibility:hidden}
+:is(#hero,.leaf-hero).one-take.landing .cover-performer{animation:pose-develop .42s .048s var(--e) backwards}
+:is(#hero,.leaf-hero).one-take.leaving-cover .cover-performer{animation:none}
+@media(max-aspect-ratio:1/1) and (min-height:521px){
+ :is(#hero,.leaf-hero).one-take[data-person="0"] .cover-performer{object-position:center bottom;filter:drop-shadow(1px 1px #fff) drop-shadow(-1px -1px #fff) drop-shadow(2px 2px 0 var(--ink))}
+}
+
+/* Keep the first hand on the same side as the art loads and the crown
+   clear of the upper controls on wider, shallower screens. */
+:is(#hero,.leaf-hero).pending-seat[data-person="0"] :is(#pose,.leaf-pose){visibility:hidden}
+@media (min-aspect-ratio:109/100){
+ .animated-edition .reel .take-strip,.animated-edition .reel .place{top:clamp(10px,2.45%,24px)}
+}

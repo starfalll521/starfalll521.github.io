@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN" data-volume="notes" data-boot>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>个人博客 · B 面</title>
+<meta name="description" content="跟着纸飞机翻开博客，读一篇关于配色、动效或音乐的手记。">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#151310">
+<style>
+/* Do not expose the previous continuous edition while the new page loads. */
+html.in-lot #cover>:not(#home),html.in-lot .tail,html:not(.in-lot) #home,
+html[data-boot] #cover>:not(#home),html[data-boot] .tail{display:none!important}
+html.in-lot,html.in-lot body{margin:0;overflow:hidden;background:#100f0e}
+#home .room-optics:not([style]){width:100%;height:100%}
+#home .room-optics:not([style]) img{object-fit:cover;object-position:50% 24%}
+#home .room-optics:not([style]) button{display:none}
+</style>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='0' y='0' height='40' width='40' fill='%23161619'/%3E%3Cpath transform='translate(11,4) skewX(-10) scale(.8)' fill='%23ff84ac' fill-rule='evenodd' d='M0 0h18q10 0 10 10 0 7-6 9 7 1 7 10 0 11-11 11H0zm10 8v8h4q4 0 4-4 0-4-4-4zm0 15v9h4q5 0 5-5 0-4-5-4z'/%3E%3C/svg%3E">
+
+
+<link rel="preload" as="image" href="../assets/hero0.webp">
+<link rel="stylesheet" href="../cover.css"><link rel="stylesheet" href="../home.css"><link rel="stylesheet" href="../responsive.css"><link rel="stylesheet" href="../motion.css"><link rel="stylesheet" href="../press.css"><link rel="stylesheet" href="../flow.css"><link rel="stylesheet" href="../crew.css?v=booth2">
+<link rel="canonical" href="https://starfalll521.github.io/b-side/blog/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="B 面试听室">
+<meta property="og:title" content="个人博客 · B 面">
+<meta property="og:description" content="跟着纸飞机翻开博客，读一篇关于配色、动效或音乐的手记。">
+<meta property="og:url" content="https://starfalll521.github.io/b-side/blog/">
+<meta property="og:image" content="https://starfalll521.github.io/b-side/assets/booth.png">
+<meta property="og:image:width" content="1846">
+<meta property="og:image:height" content="852">
+<meta property="og:image:alt" content="唱片店里的四人合照，黑胶唱片摆在试听台前。">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true"><defs>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+<symbol id="long" viewBox="0 0 40 20"><path d="M1 10h36M29 2l8 8-8 8"/></symbol>
+<symbol id="ext" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="mag" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></symbol>
+<symbol id="find" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5Z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z" fill="currentColor"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="5"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><path d="M4 5v14M19 5 8 12l11 7Z" fill="currentColor"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M20 5v14M5 5l11 7-11 7Z" fill="currentColor"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 6h6m4 0h8M3 12h11m4 0h3M3 18h3m4 0h11M9 4v4m7 2v4m-8 2v4"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 3h10l8 8-10 10-8-8Z"/><circle cx="8" cy="8" r="1"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><path d="M8 8h13v13H8ZM3 15V3h12"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 6 6L21 6"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 18V5h7l3 3h8v11H3l3-8h15"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="m3 6 9 7 9-7"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12q11-16 22 0-11 16-22 0Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="m2 9 4 0 6-5v16l-6-5H2Zm14 0q3 3 0 6m3-9q6 6 0 12"/></symbol>
+<symbol id="i-muted" viewBox="0 0 24 24"><path d="m2 9 4 0 6-5v16l-6-5H2Zm14 0 6 6m0-6-6 6"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M4 4h16M5 15l7-7 7 7m-7-6v12"/></symbol>
+<symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M12 20C9 17 2 13 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 5-7 9-10 12Z"/><path d="m12 7-2 4h3l-2 4"/></symbol>
+<symbol id="i-loop" viewBox="0 0 24 24"><path d="M3 10V6h16m-3-3 4 3-4 3m5 5v4H5m3 3-4-3 4-3"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 6h16M9 3h6M6 6l1 15h10l1-15M10 10v7m4-7v7"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="m4 16 13-13 4 4L8 20l-5 1zm10-10 4 4"/></symbol>
+<symbol id="i-switch" viewBox="0 0 24 24"><path d="M12 3v18M8 5H3v14h5M16 5h5v14h-5"/></symbol>
+<symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h3c4 0 8 12 12 12h3m-3-3 3 3-3 3M3 18h3c4 0 8-12 12-12h3m-3-3 3 3-3 3"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24"><path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="18" cy="15.5" rx="3" ry="2.5"/></symbol>
+</defs></svg>
+<a class="skip" href="#notes">跳到正文</a>
+<header class="bar"><a class="brand" href="#home" aria-label="B 面，返回四人首页"><svg viewBox="0 0 132 45" aria-hidden="true"><g transform="translate(12 2) skewX(-14)"><path d="M0 0h38l-7 8H0zm0 11h26l-7 8H0zm0 11h15L7 31H0zM36 13v27H9L22 25h5v6h1V19z"/><g transform="translate(44 0)" fill-rule="evenodd"><path d="M0 0h18q10 0 10 10 0 7-6 9 7 1 7 10 0 11-11 11H0zm10 8v8h4q4 0 4-4 0-4-4-4zm0 15v9h4q5 0 5-5 0-4-5-4zM33 0H73V6H57L55 10H72V40H34V10H48L50 6H33ZM40 16V34H44V16ZM62 16V34H66V16ZM49 16V19H57V16ZM49 23V26H57V23ZM49 30V34H57V30Z"/></g></g></svg><small>PERSONAL<br>INDEX</small><span class="room-name">试听室<em>LISTENING ROOM</em></span><span class="room-guide" aria-hidden="true">点选人物</span></a>
+<nav class="tabs" aria-label="网站栏目"><a href="#home" aria-current="true">首页</a><a href="#cover/notes">个人博客</a><a href="#cover/links">资源库</a><a href="#cover/work">个人作品</a><a href="#cover/about">关于我</a></nav>
+<div class="audio-links"><div class="room-tools">  <button type="button" class="crew-camera" aria-label="查看与保存原画" title="查看与保存原画"><svg viewBox="0 0 46 39" aria-hidden="true"><path d="M3 10h10l4-6h12l4 6h10v25H3Z"/><circle cx="23" cy="22" r="8"/><path d="M35 15h3"/></svg></button>
+  <button class="lot-motion" type="button" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"><path d="M3 11h9M3 21h5M16 21h13M20 11h9"/><circle cx="16" cy="11" r="3.5"/><circle cx="12" cy="21" r="3.5"/></g></svg><span>减少动效</span></button></div><button class="player" data-modal="music" aria-label="打开随身听"><i class="record"></i><span id="listen">随身听</span><i aria-hidden="true" class="eq"><i></i><i></i><i></i><i></i><i></i></i></button><button type="button" class="share-link" title="复制当前页链接" aria-label="分享，复制当前页链接">分享<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l5-5 5 5M14 2v13M9 10H4v11h16V10h-2"/></svg></button></div>
+<div class="progress" aria-hidden="true"></div>
+</header>
+<main id="cover">
+<section id="home" aria-label="B 面试听室" tabindex="-1">
+ <h1 class="room-sr">B 面试听室 · 我的个人杂志</h1>
+ <div class="room-stage">
+  <div class="room-optics">
+   <picture class="room-shot">
+    <source media="(max-aspect-ratio:1/1)" srcset="../assets/booth-phone.webp">
+    <img width="1846" height="852" loading="lazy" fetchpriority="low" draggable="false" alt="午后唱片店，黑粉长发女生倚着柜台，绿耳机女生调音，白发滑手举起唱片封套，紫辫女生听着音乐。" src="../assets/booth.webp">
+   </picture>
+   <div class="room-falloff" aria-hidden="true"></div>
+   <svg class="booth-hit" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path data-face="0"/><path data-face="1"/><path data-face="2"/><path data-face="3"/><path class="wax-hit"/></svg>
+   <button type="button" class="spin-vinyl" aria-label="播放唱片" title="播放唱片">
+    <svg aria-hidden="true" preserveAspectRatio="none" class="disc-paint" viewBox="0 0 400 400">
+     <defs><path id="tinytype" d="M42 200A158 158 0 0 1 358 200 M358 200A158 158 0 0 1 42 200"/></defs>
+     <g class="ink-wheel"><g stroke="currentColor" fill="none"><circle cx="200" cy="200" r="185" stroke-width="3"/><circle cx="200" cy="200" r="144" stroke-width="1"/><circle cx="200" cy="200" r="53" stroke-width="2"/></g>
+     <text><textPath href="#tinytype">B-SIDE RECORDS　　 •　　 STEREO　　 •　　 B-SIDE RECORDS　　 •　　 STEREO　　 •　</textPath></text>
+     <text x="200" y="152" text-anchor="middle" class="disc-brand">B　SIDE</text>
+     <path d="M125 271h150v4H125zm19 10h112v3H144zm-17 9h146v3H127z"/>
+     <text x="200" y="321" text-anchor="middle">33⅓ RPM</text></g>
+    </svg>
+   </button>
+  </div>
+  <canvas class="sun-motes" aria-hidden="true"></canvas>
+  <div class="room-rim" aria-hidden="true"></div>
+  <div class="focal-pins" aria-hidden="true"><span data-pin="0"><i></i><b>个人博客</b></span><span data-pin="1"><i></i><b>资源库</b></span><span data-pin="2"><i></i><b>个人作品</b></span><span data-pin="3"><i></i><b>关于我</b></span></div>
+ </div>
+ <div class="room-console">
+  <div class="selector-hint"><svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="17" cy="17" r="14" stroke-dasharray="7 6"/><path d="M13 11v17l5-5 4 9 4-2-5-9h9Z"/></svg><span>点选人物<br>进入栏目</span></div>
+  <nav class="crew-cast" aria-label="选择人物进入栏目">
+   <a class="crew-label role-pink" data-role="0" href="#cover/notes" aria-label="纸飞机，进入个人博客封面"><i><svg viewBox="0 0 42 40" aria-hidden="true"><path d="m3 16 36-12-11 32-8-11-7 6 1-10ZM14 21 39 4 20 25"/></svg></i><b>个人博客</b><small aria-hidden="true">JOURNAL</small></a>
+   <a class="crew-label role-green" data-role="1" href="#cover/links" aria-label="耳机，进入资源库封面"><i><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 23v-4C4 9 11 3 20 3s16 6 16 16v4M8 18h3c1 0 2 1 2 2v13c0 2-1 3-3 3H8c-4 0-6-4-6-9s2-9 6-9Zm24 0h-3c-1 0-2 1-2 2v13c0 2 1 3 3 3h2c4 0 6-4 6-9s-2-9-6-9Z"/><path d="M9 12Q20-1 31 12M7 24v6m26-6v6"/></svg></i><b>资源库</b><small aria-hidden="true">ARCHIVE</small></a>
+   <a class="crew-label role-blue" data-role="2" href="#cover/work" aria-label="滑板，进入个人作品封面"><i><svg viewBox="0 0 42 40" aria-hidden="true"><path d="M3 29q4 3 11 .5l17-6.3q6-2.2 8-8.2M5 23l22-8M20 11l11-4"/><circle cx="14" cy="34" r="2.5"/><circle cx="33" cy="27" r="2.5"/></svg></i><b>个人作品</b><small aria-hidden="true">WORKS</small></a>
+   <a class="crew-label role-purple" data-role="3" href="#cover/about" aria-label="紫辫，进入关于我封面"><i><svg viewBox="0 0 42 40" aria-hidden="true"><g transform="rotate(-8 21 20)"><path d="M4 8h34v25H4ZM4 8l17 14L38 8M4 33l12-14m22 14L26 19"/><circle fill="currentColor" cx="21" cy="21" r="3.3"/></g></svg></i><b>关于我</b><small aria-hidden="true">PROFILE</small></a>
+  </nav>
+    <div class="crew-play"><button type="button" id="crew-run" aria-label="连播四幕，从纸飞机开始"><i><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4 28 16 8 28Z"/></svg></i><span>连播四幕</span></button></div>
+ </div>
+</section>
+<div class="opening">
+<section id="hero" aria-label="个人博客封面">
+<div class="plate"></div><div class="ink" aria-hidden="true"><img id="paper" alt="" decoding="async" draggable="false"><div id="proof"><img alt="" draggable="false"></div></div>
+<div class="lens" aria-hidden="true"></div>
+<div class="edge" aria-hidden="true" id="edge"></div>
+<div class="info"><div class="topmarks"><div class="issue"><span id="issue">VOL. 01</span></div><span id="strap">NOTES &amp; DIARY</span></div>
+<div class="headline" aria-hidden="true"><svg class="word" viewBox="0 0 600 206" preserveAspectRatio="xMinYMid meet"><g transform="translate(31,0) skewX(-9)"><text id="word" x="0" y="196" textLength="532" lengthAdjust="spacingAndGlyphs">BLOG</text></g></svg><div class="spark" id="pin"></div></div>
+<div class="nameblock"><h2 id="title" tabindex="-1">个人博客</h2><i></i></div><p class="desc" id="desc">记下学到的东西，也留一点位置给日常。</p><div class="cover-actions"><button type="button" id="read-in-order" class="go" aria-label="进入第一幕，向下滚动放飞纸飞机"><svg class="wheel-sign" viewBox="0 0 24 35" aria-hidden="true"><rect x="3.5" y="1.5" width="17" height="26" rx="8.5"/><path d="M12 7v5" class="roll-dot"/><path d="m7 30 5 3 5-3" class="roll-tail"/></svg><span class="cue-lines"><strong class="wheel-text">向下滚动</strong><strong class="touch-text">上滑屏幕</strong><span>放飞纸飞机</span></span><svg class="fold-icon" viewBox="0 0 43 33" aria-hidden="true"><path d="M2 14 40 2 16 29l-3-10 16-11-18 9Z"/><path d="m13 19-1 10 4-4"/></svg></button><a href="#notes" id="enter" class="direct-entry"><span>开始阅读</span><svg aria-hidden="true"><use href="#i-book"/></svg></a></div></div>
+<button class="art" id="art" data-modal="big" aria-label="查看全身原画"><svg viewBox="0 0 887 1774" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+<defs><path id="sil" d="" fill-rule="evenodd"/><clipPath id="slice"><use href="#sil" clip-rule="evenodd"/></clipPath></defs>
+<use href="#sil" transform="translate(18,12)" class="cast"/><use href="#sil" class="sticker"/>
+<image id="full" width="887" height="1774" clip-path="url(#slice)" preserveAspectRatio="xMidYMid meet"/></svg><span class="hero-zoom"><img id="pose" alt="" decoding="async"></span></button>
+<div class="rail" aria-label="切换封面"><button aria-label="上一张封面" class="flip prev" data-dir="-1"><svg><use href="#arr"/></svg></button><div class="numbs"><b id="num">01</b><i></i><span>04</span></div><button aria-label="下一张封面" class="flip next" data-dir="1"><svg><use href="#arr"/></svg></button><div class="jumps"><button data-page="0" aria-label="切换到个人博客封面" style="--h:#ff84ac"><i></i></button><button data-page="1" aria-label="切换到资源库封面" style="--h:#72e4bd"><i></i></button><button data-page="2" aria-label="切换到个人作品封面" style="--h:#80ceff"><i></i></button><button data-page="3" aria-label="切换到关于我封面" style="--h:#bb9af0"><i></i></button></div><span class="fliplabel">切换封面</span></div>
+<div class="image-controls"><button class="proof-button" aria-pressed="false" aria-label="显示原色画稿"><svg aria-hidden="true"><use href="#i-switch"/></svg><span>原色</span></button>
+<button data-modal="big" class="zoom"><svg><use href="#mag"/></svg>全身原画</button></div>
+<div class="splicer" aria-hidden="true"><div class="snip"></div><div class="punch"><div class="punch-photo"><img alt=""></div><div class="strobe"></div><b></b></div><div class="lines"></div></div></section>
+<div class="dispatch"><div class="wrap"><span class="new-tag"><i></i>本期速览</span><button class="latest" id="latest"></button><i class="dash"></i><button class="down" id="watch-film" aria-label="播放当前分镜"><span><svg aria-hidden="true"><use href="#i-play"/></svg><span id="film-label">播放本幕</span></span></button><button type="button" id="play-all" aria-label="从纸飞机开始连播四幕"><i><svg aria-hidden="true"><use href="#i-play"/></svg></i>连播四幕</button></div></div>
+</div>
+<section id="notes" aria-labelledby="notes-h" class="chapter blog">
+<div class="fold" aria-hidden="true"></div>
+<div class="wrap">
+<div class="chapter-head" data-reveal><h2 id="notes-h"><span class="masthead" aria-hidden="true">Journal</span>个人博客</h2><a class="microcover" data-return="0" href="#cover/notes" aria-label="重看个人博客封面" title="回到个人博客封面"><span aria-hidden="true"></span><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M48 82 13 48C-3 25 24 3 44 22L53 30 68 15C90 5 106 31 89 49Z"/><path d="M53 29 39 48 57 47 46 65 60 60 48 82" fill="none" stroke-width="5"/><path d="M18 35Q18 24 28 24" fill="none" stroke="#fff" stroke-width="5"/></svg></a>
+<div class="note-filters filters" role="group" aria-label="按博客类别筛选"><button aria-pressed="true" data-notes="全部">全部</button><button aria-pressed="false" data-notes="想法">想法</button><button aria-pressed="false" data-notes="学习">学习</button><button aria-pressed="false" data-notes="日常">日常</button><button aria-pressed="false" data-notes="书签"><svg aria-hidden="true"><use href="#i-bookmark"/></svg>书签</button></div></div>
+<div class="journals" data-reveal>
+<button class="frontispiece" id="story-cover" aria-label="阅读首篇文章"></button>
+<div class="entries" id="entries"></div></div>
+<div class="handoff"><a href="#links"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M14 56V43a36 36 0 0 1 72 0v13H76V43a26 26 0 0 0-52 0v13Z"/><g transform="rotate(-8 50 55)"><rect x="8" y="44" width="25" height="42" rx="10"/><rect x="68" y="44" width="25" height="42" rx="10"/><path d="M23 51v28m54-28v28" fill="none" stroke-width="5"/></g></svg>找找文中的素材 <svg aria-hidden="true"><use href="#i-folder"/></svg></a></div>
+</div></section>
+
+<section id="links" aria-labelledby="links-h" class="chapter resources pending-ink">
+<div class="wrap cabinets">
+<div class="shelf-graphic" data-reveal>
+<div class="cab-title"><h2 id="links-h"><span class="masthead" aria-hidden="true">Index</span>资源库</h2><a class="microcover" data-return="1" href="#cover/links" aria-label="重看资源库封面" title="回到资源库封面"><span aria-hidden="true"></span><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M14 56V43a36 36 0 0 1 72 0v13H76V43a26 26 0 0 0-52 0v13Z"/><g transform="rotate(-8 50 55)"><rect x="8" y="44" width="25" height="42" rx="10"/><rect x="68" y="44" width="25" height="42" rx="10"/><path d="M23 51v28m54-28v28" fill="none" stroke-width="5"/></g></svg></a></div>
+<p>用过的素材，想再逛一次的网站，<br>还有这本杂志的幕后零件。</p>
+<div class="dossier"><div class="folder-back"></div><div class="folder-card"><div></div></div><div class="folder-front"><div class="filebrand"><svg viewBox="0 0 132 45" aria-hidden="true"><g transform="translate(12 2) skewX(-14)"><path d="M0 0h38l-7 8H0zm0 11h26l-7 8H0zm0 11h15L7 31H0zM36 13v27H9L22 25h5v6h1V19z"/><g transform="translate(44 0)" fill-rule="evenodd"><path d="M0 0h18q10 0 10 10 0 7-6 9 7 1 7 10 0 11-11 11H0zm10 8v8h4q4 0 4-4 0-4-4-4zm0 15v9h4q5 0 5-5 0-4-5-4zM33 0H73V6H57L55 10H72V40H34V10H48L50 6H33ZM40 16V34H44V16ZM62 16V34H66V16ZM49 16V19H57V16ZM49 23V26H57V23ZM49 30V34H57V30Z"/></g></g></svg></div><i></i><b>ASSET LIBRARY</b></div></div>
+<button class="solid" id="new-link"><svg aria-hidden="true"><use href="#i-plus"/></svg> 添加收藏</button>
+<small class="local-caption">新增的文件和链接仅存在当前浏览器</small>
+</div>
+<div class="catalog" data-reveal>
+<div class="search-box"><svg aria-hidden="true"><use href="#find"/></svg><input id="q" type="search" aria-label="搜索资源" autocomplete="off" placeholder="搜名称、类型或标签"><span class="shortcut">/</span></div>
+<div class="tool-row"><div role="group" aria-label="按资源分类筛选" class="filters" id="facets"><button data-filter="全部" aria-pressed="true">全部</button><button data-filter="画稿" aria-pressed="false">画稿</button><button data-filter="配色" aria-pressed="false">配色</button><button data-filter="灵感" aria-pressed="false">灵感</button><button data-filter="本机" aria-pressed="false">本机</button></div><output aria-live="polite" id="matches"></output></div>
+<div id="results"></div>
+<div class="catalog-foot"><button id="more-results"></button><a href="#work"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="m9 50 64-43-13 39L13 60Z"/><path d="m12 70 82-29-31 40-50 3Z"/><path d="m14 56 56-44-17 29Zm3 22 72-33-38 27Z" fill="#e5f4ff" stroke="none"/><circle cx="22" cy="50" r="3"/><circle cx="24" cy="75" r="3"/></svg>试试双色印刷</a></div>
+</div></div></section>
+
+<section id="work" aria-labelledby="work-h" class="chapter projects pending-ink">
+<div class="wrap">
+<div class="chapter-head" data-reveal><h2 id="work-h"><span class="masthead" aria-hidden="true">Playground</span>个人作品</h2><a class="microcover" data-return="2" href="#cover/work" aria-label="重看个人作品封面" title="回到个人作品封面"><span aria-hidden="true"></span><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="m9 50 64-43-13 39L13 60Z"/><path d="m12 70 82-29-31 40-50 3Z"/><path d="m14 56 56-44-17 29Zm3 22 72-33-38 27Z" fill="#e5f4ff" stroke="none"/><circle cx="22" cy="50" r="3"/><circle cx="24" cy="75" r="3"/></svg></a></div>
+<div class="work-tabs" data-reveal role="group" aria-label="选择一件作品"><button aria-pressed="true" data-project="0"><svg aria-hidden="true"><use href="#i-grid"/></svg><span>双色网点</span></button><button aria-pressed="false" data-project="1"><svg aria-hidden="true"><use href="#i-tag"/></svg><span>配色采样器</span></button><button aria-pressed="false" data-project="2"><svg aria-hidden="true"><use href="#i-note"/></svg><span>八拍鼓机</span></button></div>
+<div class="station" data-reveal>
+<article id="lab" class="project">
+<div class="print-screen" id="print-screen"><div class="stockprint" aria-hidden="true"></div><canvas id="print-canvas" width="1536" height="1024" aria-label="印刷海报预览"></canvas><div class="proofline"><b>B面</b><i></i><span>RISO / PRINT</span></div><button id="flip-skate" aria-pressed="false"><svg><use href="#i-play"/></svg><span>试印动作</span></button><div id="frame-picker" hidden></div><button id="compare" aria-pressed="false"><svg aria-hidden="true"><use href="#i-eye"/></svg> <span>看原色</span></button></div>
+<div class="recipe-panel"><span class="kicker">RISO&nbsp; LAB</span><h3>双色网点实验室</h3><p>拖动进度条，印下喜欢的姿势。</p>
+<div id="cast-picker" role="group" aria-label="选择海报主角"></div><div class="swatches" role="group" aria-label="选印刷色"><button class="swatch" style="--c:#80ceff" data-ink="2" aria-label="印刷色冰蓝" aria-pressed="true"></button><button class="swatch" style="--c:#ff84ac" data-ink="0" aria-label="印刷色黑粉" aria-pressed="false"></button><button class="swatch" style="--c:#72e4bd" data-ink="1" aria-label="印刷色薄荷绿" aria-pressed="false"></button><button class="swatch" style="--c:#bb9af0" data-ink="3" aria-label="印刷色雾紫" aria-pressed="false"></button><output id="hex">#80CEFF</output></div>
+<div class="range"><label for="pitch">网点间距</label><output for="pitch" id="pitch-out">5 px</output><input id="pitch" min="2" max="14" value="5" type="range"></div>
+<div class="print-actions"><button type="button" id="save-print" class="solid"><svg aria-hidden="true"><use href="#i-download"/></svg> 保存海报</button><button id="copy-preset" class="tile"><svg aria-hidden="true"><use href="#i-copy"/></svg> 复制 CSS</button></div>
+</div></article>
+<article class="project" id="swatchlab" hidden>
+<div class="colors-art"></div>
+<div class="recipe-panel"><span class="kicker">PALETTE&nbsp; MIXER</span><h3>配色采样器</h3><p>从封面的四种专色出发，挑一枚主色。点击色块能单独复制色值。</p><div class="range"><label for="hue">色相</label><output id="hue-val" for="hue"></output><input id="hue" type="range" min="0" max="359" value="337"></div><div class="range"><label for="saturate">饱和度</label><output id="sat-val" for="saturate"></output><input id="saturate" type="range" min="0" max="100" value="80"></div><div class="duo"><button id="copy-colors" class="solid"><svg aria-hidden="true"><use href="#i-copy"/></svg> 复制色板</button><button id="random-colors" class="tile" aria-label="随机一组颜色"><svg aria-hidden="true"><use href="#i-shuffle"/></svg></button></div></div>
+</article>
+<article class="project" id="groove" hidden>
+<div class="sequencer"><div class="beat-header"><b>BEAT / 08</b><span id="beat-status"></span></div><div id="pads"></div></div>
+<div class="recipe-panel"><span class="kicker">POCKET&nbsp; BEATS</span><h3>八拍鼓机</h3><p>点亮方格，写一小节节奏。先听底鼓，再加一次拍手。</p>
+<div class="range"><label for="tempo">速度</label><output id="speed" for="tempo">98 BPM</output><input id="tempo" min="60" max="165" value="98" type="range"></div>
+<div class="duo"><button class="solid" id="beat-play"><svg aria-hidden="true"><use href="#i-play"/></svg> 播放节奏</button><button class="tile" id="beat-reset">重置</button></div></div></article>
+</div>
+<div class="handoff"><a href="#about"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect x="7" y="22" width="86" height="61" rx="6"/><path d="m9 26 41 34 41-34M10 80l28-29m52 29L63 51" fill="none" stroke-width="4"/><circle cx="50" cy="57" r="7" fill="#fff"/></svg>认识一下站主 <svg aria-hidden="true"><use href="#i-mail"/></svg></a></div>
+</div></section>
+
+<section id="about" class="chapter about pending-ink" aria-labelledby="about-h">
+<div class="wrap about-flex">
+<button type="button" class="about-art" data-modal="contact" aria-label="翻面写张明信片" data-reveal>
+<div class="letter" aria-hidden="true"><span class="stamp">B SIDE<br>POST</span><div class="postmark"></div>
+<div class="stamp-art"></div><div aria-hidden="true" class="hand">SIDE B<span>✦</span></div><div class="rule"></div><span class="turn-note">翻面写信</span></div></button>
+<div class="bio" data-reveal>
+<div class="chapter-head"><h2 id="about-h"><span class="masthead" aria-hidden="true">About</span>关于我</h2><a class="microcover" data-return="3" href="#cover/about" aria-label="重看关于我封面" title="回到关于我封面"><span aria-hidden="true"></span><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect x="7" y="22" width="86" height="61" rx="6"/><path d="m9 26 41 34 41-34M10 80l28-29m52 29L63 51" fill="none" stroke-width="4"/><circle cx="50" cy="57" r="7" fill="#fff"/></svg></a></div>
+<p class="hello">嗨，欢迎翻到 <em>B 面。</em></p>
+<p>我喜欢会动的网页、耳机里的鼓点，还有动画里一闪而过的好镜头。这里放着我的学习笔记、生活片段，和一些从草稿变成了实物的小工具。</p>
+<details><summary>我的建站手记 <svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+<p>最初想拿一段视频壁纸当首页。试了几次，发现自己更在意画面里那个人的神态。于是留下四张单人封面，把早一版的二维画稿也收了进来。</p><p>调封面时反复试网点间距，顺手把这一步做成了能玩的印刷实验室。现在你在这里也可以试。</p></details>
+<details><summary>最近着迷的事 <svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>拿同一张画试四种油墨，给鼓点留一小段空白，或者把一场转场拆开，找出让眼睛停下来的那一帧。</p><button class="underlink" data-modal="music">听听这一期的音乐</button></details>
+<div class="letter-action"><button id="contact" class="solid" data-modal="contact"><svg aria-hidden="true"><use href="#i-mail"/></svg> <span>写张明信片</span></button><a class="code-link" href="https://github.com/starfalll521/b-side" target="_blank" rel="noopener noreferrer">去 GitHub 看源码<svg aria-hidden="true"><use href="#ext"/></svg></a></div>
+</div>
+</div></section>
+</main>
+<footer class="tail"><div class="wrap"><a class="brand" href="#home" aria-label="B 面，返回四人首页"><svg viewBox="0 0 132 45" aria-hidden="true"><g transform="translate(12 2) skewX(-14)"><path d="M0 0h38l-7 8H0zm0 11h26l-7 8H0zm0 11h15L7 31H0zM36 13v27H9L22 25h5v6h1V19z"/><g transform="translate(44 0)" fill-rule="evenodd"><path d="M0 0h18q10 0 10 10 0 7-6 9 7 1 7 10 0 11-11 11H0zm10 8v8h4q4 0 4-4 0-4-4-4zm0 15v9h4q5 0 5-5 0-4-5-4zM33 0H73V6H57L55 10H72V40H34V10H48L50 6H33ZM40 16V34H44V16ZM62 16V34H66V16ZM49 16V19H57V16ZM49 23V26H57V23ZM49 30V34H57V30Z"/></g></g></svg></a><span class="footnote">本期到这里。下次见！</span><button id="motion" aria-pressed="false">减少动效</button><a class="to-start" href="#home"><svg aria-hidden="true"><use href="#i-up"/></svg>回到首页</a></div></footer>
+<dialog id="photo-print" aria-labelledby="photo-heading">
+ <div class="top"><strong id="photo-heading">试听室</strong><button type="button" data-series>天台合照</button><button type="button" data-orientation>看竖版</button><a class="print-original" download="B面-试听室横版.png">保存原图</a><button aria-label="关闭合照" class="close" data-close><svg><use href="#cross"/></svg></button></div>
+ <img alt="四人合照">
+</dialog>
+<div class="crew-shutter" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+<dialog id="big" aria-label="单人全身原画"><div class="top"><strong id="figuretitle"></strong><button id="toggle-pose">看动作稿</button><a id="save">保存原图</a><button aria-label="关闭原画" class="close" data-close><svg><use href="#cross"/></svg></button></div>
+<figure><img id="detail" alt=""></figure><button aria-label="上一位" class="flip prev" data-dir="-1"><svg><use href="#arr"/></svg></button><button aria-label="下一位" class="flip next" data-dir="1"><svg><use href="#arr"/></svg></button></dialog>
+<dialog id="reader" aria-labelledby="post-title" class="panel"><div class="top"><span class="label"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path d="M48 82 13 48C-3 25 24 3 44 22L53 30 68 15C90 5 106 31 89 49Z"/><path d="M53 29 39 48 57 47 46 65 60 60 48 82" fill="none" stroke-width="5"/><path d="M18 35Q18 24 28 24" fill="none" stroke="#fff" stroke-width="5"/></svg>个人博客</span><button class="bookmark" id="save-post"><svg aria-hidden="true"><use href="#i-bookmark"/></svg><span>加入书签</span></button><button class="close" data-close aria-label="关闭"><svg aria-hidden="true"><use href="#cross"/></svg></button><i class="read-progress"></i></div><div id="post"></div></dialog>
+<dialog id="small" class="panel compact" aria-labelledby="small-title"><div class="top"><span id="small-title"></span><button class="close" data-close aria-label="关闭"><svg aria-hidden="true"><use href="#cross"/></svg></button></div><div id="small-body"></div></dialog>
+<dialog id="music" class="panel radio" aria-labelledby="radio-title"><div class="top"><span id="radio-title" class="label"><i class="record"></i>随身听</span><button class="close" data-close aria-label="关闭"><svg aria-hidden="true"><use href="#cross"/></svg></button></div>
+<div class="music-inner">
+<div class="jacket"><div class="vinyl"></div><div class="album"><div></div><b>SIDE B</b></div></div>
+<div class="current"><div><h2 id="track-name"></h2><p id="track-info"></p></div><button id="repeat" aria-label="单曲循环" aria-pressed="false"><svg aria-hidden="true"><use href="#i-loop"/></svg></button></div>
+<div class="seek"><span id="elapsed">0:00</span><input type="range" aria-label="播放进度" id="seek" min="0" max="100" value="0" step=".1"><span id="duration">0:46</span></div>
+<div class="transport"><button data-skip="-1" aria-label="上一首"><svg aria-hidden="true"><use href="#i-prev"/></svg></button><button id="listen-toggle" aria-label="播放"><svg aria-hidden="true"><use href="#i-play"/></svg></button><button data-skip="1" aria-label="下一首"><svg aria-hidden="true"><use href="#i-next"/></svg></button></div>
+<div class="volume"><button id="mute" aria-label="静音"><svg aria-hidden="true"><use href="#i-sound"/></svg></button><input type="range" id="volume" aria-label="音量" min="0" max="100" value="56"></div>
+<div id="playlist"></div>
+<div class="audio-foot"><button class="underlink" id="open-file"><svg aria-hidden="true"><use href="#i-folder"/></svg>本地音乐</button><input id="local-audio" type="file" accept="audio/*" hidden><a class="qq" href="https://y.qq.com/" target="_blank" rel="noopener noreferrer">去 QQ 音乐<svg aria-hidden="true"><use href="#ext"/></svg></a></div>
+<small class="foot-hint">本地歌曲只在此标签页播放。QQ 音乐会在新标签页打开。</small>
+</div></dialog>
+<audio id="audio" preload="none"></audio>
+<div id="jump-cut" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+<div class="toast" role="status" aria-live="polite"></div>
+<script src="../cuts.js"></script><script src="../content.js"></script><script src="../routes.js?v=booth2"></script><script src="../core.js?v=booth2"></script><script src="../journal.js"></script><script src="../catalog.js?v=booth2"></script><script src="../sound.js"></script><script src="../work.js"></script><script src="../assets/gsap.min.js"></script><script src="../assets/ScrollTrigger.min.js"></script><script src="../stage.js"></script><script src="../wind.js"></script><script src="../rooftop.js"></script><script src="../stereo.js"></script><script src="../lift.js"></script><script src="../rain.js"></script><script src="../lens.js"></script><script src="../props.js"></script><script src="../motion.js?v=booth2"></script><script src="../edition.js"></script><script src="../press.js"></script><script src="../studio.js"></script><script src="../crew.js?v=booth2"></script><script src="../main.js?v=booth2"></script>
+</body></html>
