@@ -4,7 +4,9 @@
 *{-webkit-tap-highlight-color:transparent}
 ::selection{background:var(--accent);color:var(--ink)}
 html{scroll-padding-top:var(--nav);scrollbar-color:#555 #161619}
+/* Keep the document as the only scroll container for sticky film frames. */
 html:has(dialog[open]){overflow:hidden}
+html:not(.in-lot):has(dialog[open]){scrollbar-gutter:stable}
 body{line-height:1.55}
 main{display:block}
 a,button,input,textarea,summary{outline-offset:5px}

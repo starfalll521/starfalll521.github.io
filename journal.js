@@ -71,7 +71,7 @@ function openPost(i,fromRoute=false){
   rememberRead();reader.close();
   if(p.cue==='links'){chooseFacet('画稿',true);scrollToTarget('links')}
   else if(p.cue==='music'){
-   history.replaceState(null,'','#notes');scrollToTarget('notes',false,true);openMusic();playTrack(0,true)
+   history.replaceState(null,'','#notes');scrollToTarget('notes',false,true);openMusic('deck');playTrack(0,true)
   }
   else{openProject(p.cue==='work'?0:1);scrollToTarget('work')}
  };

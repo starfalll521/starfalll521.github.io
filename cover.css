@@ -67,7 +67,7 @@
 .zoom svg{color:var(--accent)}
 .zoom:hover,.player:hover .record:before{background:var(--paper);color:var(--ink)}
 .zoom:hover svg{color:currentColor}
-body:has(dialog[open]){overflow:hidden}dialog{color:var(--ink);background:var(--paper);border:none;max-width:none;max-height:none;padding:0;margin:auto;overscroll-behavior:contain}dialog::backdrop{background:#0e0e13b9;backdrop-filter:blur(5px)}dialog .top{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid;position:sticky;top:0;background:var(--paper);z-index:2;padding:.7em 1.5em;font-weight:800}
+dialog{color:var(--ink);background:var(--paper);border:none;max-width:none;max-height:none;padding:0;margin:auto;overscroll-behavior:contain}dialog::backdrop{background:#0e0e13b9;backdrop-filter:blur(5px)}dialog .top{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid;position:sticky;top:0;background:var(--paper);z-index:2;padding:.7em 1.5em;font-weight:800}
 .close{width:37px;height:37px;border-radius:50%;background:var(--ink);color:white;display:grid;place-items:center}
 .close:hover{color:var(--ink);background:var(--accent)}
 #big{width:100vw;height:100dvh;background:#17161cfa;color:white;overflow:auto}

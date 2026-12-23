@@ -344,7 +344,7 @@ function sync(s){
  else {sample(s,.71,true);s.pin.inert=false;s.pin.classList.remove('covered')}
 }
 // Explicit play never captures native wheel or touch scroll. A gesture, navigation or
-// dialog invalidates the transition too, even if its splice has not reached the cut.
+// non-music dialog invalidates a transition, even before the splice reaches the cut.
 let tour=false,park=null,session=0,cutPlayer=null;
 const edit=el('div','edit-splice');edit.setAttribute('aria-hidden','true');edit.hidden=true;
 edit.innerHTML='<i></i><div><b></b></div><em></em>';document.body.append(edit);
@@ -506,7 +506,7 @@ function filmSound(s){
 }
 function soundIcon(){
  for(const s of scenes){
-  const on=!audio.paused&&!audio.muted&&audio.volume>0&&songIndex===s.i;
+  const on=mediaOwner==='deck'&&!audio.paused&&!audio.muted&&audio.volume>0&&songIndex===s.i;
   s.sound.innerHTML=ic(on?'sound':'note');
   s.sound.setAttribute('aria-pressed',String(on));
   const label=(on?'暂停':'播放')+'配乐《'+songs[s.i].title+'》';
@@ -681,6 +681,11 @@ function reanchor(){
  // Ignore a phone's address bar and keyboard. Rotation and desktop reflow
  // should retain the saved shot, or the beginning of the current article.
  if(width===innerWidth&&(innerWidth<850||Math.abs(height-innerHeight)<90))return;
+ if(musicDrawer.open&&listeningCut?.cinema){
+  cancelAnimationFrame(reflow);
+  reflow=requestAnimationFrame(()=>{if(musicDrawer.open)alignMusicShot(listeningCut)});
+  return
+ }
  const key=location.hash,saved=pendingPlace?.key===key?pendingPlace:history.state;
  if(playing||player||cutPlayer||splicing||(!saved?.page&&!saved?.cinema)||$('dialog[open]')||$('.cutting'))return;
  clearTimeout(tracking);cancelAnimationFrame(reflow);
@@ -802,7 +807,37 @@ for(const s of scenes.slice(1)){
  cradle.insertBefore(forward,sel(cradle,'a'))
 }
 
+// The music drawer borrows focus without navigating away from the film.
+let listeningCut=null;
+const musicDrawer=$('#music');
+function holdForMusic(){
+ if(!musicDrawer.open||listeningCut)return;
+ const animation=cutPlayer||player;
+ const tween=animation&&!animation.paused()&&animation.progress()<1?animation:null;
+ tween?.pause();
+ const {cinema}=snapshot();
+ listeningCut={tween,id:session,cinema,w:innerWidth,h:innerHeight};
+}
+function alignMusicShot(held){
+ const shot=held?.cinema;
+ if(!shot||held.id!==session||activePage!==shot.i||!canMove)return;
+ if(held.w===innerWidth&&held.h===innerHeight)return;
+ const s=scenes[shot.i];
+ sync(s);Stage.refresh();settle();
+ const top=destY(s.reel)+shot.progress*s.dist+shot.tail*s.h;
+ window.scrollTo({top,behavior:'instant'});settle();
+ held.w=innerWidth;held.h=innerHeight;
+}
+new MutationObserver(holdForMusic).observe(musicDrawer,{attributes:true,attributeFilter:['open']});
+musicDrawer.addEventListener('close',()=>{
+ if(musicDrawer.open)return;
+ const held=listeningCut;listeningCut=null;
+ alignMusicShot(held);
+ if(held?.tween&&held.id===session&&!document.hidden&&!$('dialog[open]')&&(held.tween===player||held.tween===cutPlayer))held.tween.resume();
+});
 for(let event of ['wheel','touchstart','pointerdown','keydown'])window.addEventListener(event,e=>{
+ if(musicDrawer.open||e.target.closest?.('#music'))return;
+ if(e.target.closest?.('[data-modal="music"],.qq-direct')&&(event==='pointerdown'||event==='touchstart'||event==='keydown'&&['Enter',' '].includes(e.key)))return;
  if(!playing){if(player||cutPlayer)stop();return}
  const control=e.target.closest?.('.reprise,.take-strip,.still-frame');
  if(control&&(event==='pointerdown'||event==='touchstart'||event==='keydown'&&['Enter',' '].includes(e.key)))return;
@@ -810,7 +845,7 @@ for(let event of ['wheel','touchstart','pointerdown','keydown'])window.addEventL
  if(event==='keydown'&&['Shift','Alt','Meta','Control'].includes(e.key))return;
  stop(event==='keydown'&&e.key==='Escape')
 },{passive:true,capture:true});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stop(true)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!musicDrawer.open)stop(true)});
 window.addEventListener('pagehide',()=>{stop();ambient(null)});
 window.addEventListener('pageshow',()=>{if(canMove)refresh()});
 root.removeAttribute('data-boot');
