@@ -65,8 +65,7 @@ html.in-lot body{padding-top:0!important;background:#0e0e0d}
 .focal-pins span{position:absolute;left:0;top:0;display:grid;place-items:center;isolation:isolate;width:34px;height:34px;transform:translate3d(var(--px,-500px),var(--py,-500px),0) translate(-50%,-50%);color:var(--tone);filter:drop-shadow(0 1px 4px #0b071387);transition:opacity .28s}
 .focal-pins span i{position:relative;width:23px;height:23px;display:grid;place-items:center;border:1.5px solid #fffdf4db;background:#1110184f;border-radius:50%;transition:transform .23s,background .23s}
 .focal-pins span i:before{content:"";width:9px;height:9px;background:currentColor;border-radius:50%;box-shadow:0 0 12px currentColor}
-.focal-pins span i:after{content:"";position:absolute;inset:-6px;border-radius:100%;border:1px solid currentColor;opacity:0;animation:pickup 5.8s ease-out infinite;animation-delay:var(--offset)}
-@keyframes pickup{0%,70%{opacity:0;transform:scale(.62)}74%{opacity:.84}95%,100%{opacity:0;transform:scale(1.56)}}
+.focal-pins span i:after{content:"";position:absolute;inset:-6px;border-radius:100%;border:1px solid currentColor;opacity:0}
 .focal-pins span b{position:absolute;left:31px;top:50%;translate:-8px -50%;font-weight:850;font-size:clamp(.9rem,1.17vw,1.55rem);white-space:nowrap;letter-spacing:.06em;color:#fff;text-shadow:0 1px 6px #0c0911;opacity:0;transition:opacity .16s,translate .34s}
 .focal-pins span[data-pin="3"] b{left:auto;right:31px}
 .room-stage.framing span[data-pin]:not(.active){opacity:.24}

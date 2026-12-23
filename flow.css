@@ -1,6 +1,8 @@
 .action-stage{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .action-stage[hidden],.character[hidden],.courier[hidden]{display:none}
 .character .sprite img{transform:translate(0,-50%)}
+.reel[data-visible] .character.waiting-pose{background:var(--catch) center/contain no-repeat}
+.character.waiting-pose .sprite{visibility:hidden}
 .courier{height:auto;max-width:none}
 /* The cover has one primary gesture. Reading & watching are separate routes. */
 :is(#hero,.leaf-hero) :is(#read-in-order,.leaf-read-in-order){isolation:isolate;gap:14px;min-height:62px;padding:.69em 1.18em;line-height:1;pointer-events:auto;background:var(--ink);color:#fff;letter-spacing:.045em}
@@ -40,6 +42,10 @@
 .take-hint .count small{font-size:.84em;opacity:.86;color:white}
 .reel .safe-edge{background:linear-gradient(0deg,rgba(11,8,22,.71),transparent 21%)}
 .reel .film-controls{bottom:4.25%}
+/* Keep a sticky shot in view if a browser brings its controls into focus.
+   The upper and lower controls share the same scroll context as the shot. */
+.animated-edition .reel :is(.take-strip,.place) button{scroll-margin-block-end:max(0px,calc(var(--frame-h)*.93 - 42px))}
+.animated-edition .reel .film-controls :is(button,input,a){scroll-margin-block-start:max(0px,calc(var(--frame-h)*.93 - 42px))}
 .animated-edition .film-controls .film-track{margin-inline:.27em}
 .next-take{color:inherit;min-height:44px;font-size:clamp(.93rem,1.09vw,1.15rem);font-weight:660;display:flex;gap:.82em;align-items:center}
 .next-take strong{background:var(--key);padding:6px 14px;color:#141319;transform:skewX(-9deg);font-size:.95em}
@@ -162,16 +168,18 @@
  position:absolute;inset:0;display:block;object-fit:contain;object-position:center;width:100%;height:100%;
  filter:drop-shadow(2px 2px #fff) drop-shadow(-2px -2px #fff) drop-shadow(2px 2px 0 var(--ink))
 }
-:is(#hero,.leaf-hero).one-take[data-person="0"] :is(#pose,.leaf-pose),:is(#hero,.leaf-hero).one-take.leaving-cover[data-person="0"] .cover-performer{visibility:hidden}
+:is(#hero,.leaf-hero).one-take.leaving-cover[data-person="0"] :is(#pose,.leaf-pose),#hero.with-canvas #pose,:is(#hero,.leaf-hero).one-take.leaving-cover[data-person="0"] .cover-performer{visibility:hidden}
 :is(#hero,.leaf-hero).one-take.landing .cover-performer{animation:pose-develop .42s .048s var(--e) backwards}
 :is(#hero,.leaf-hero).one-take.leaving-cover .cover-performer{animation:none}
 @media(max-aspect-ratio:1/1) and (min-height:521px){
  :is(#hero,.leaf-hero).one-take[data-person="0"] .cover-performer{object-position:center bottom;filter:drop-shadow(1px 1px #fff) drop-shadow(-1px -1px #fff) drop-shadow(2px 2px 0 var(--ink))}
 }
 
-/* Keep the first hand on the same side as the art loads and the crown
-   clear of the upper controls on wider, shallower screens. */
-:is(#hero,.leaf-hero).pending-seat[data-person="0"] :is(#pose,.leaf-pose){visibility:hidden}
+/* The paused pose and the moving scene share the same camera position. */
+#hero.one-take .art:hover #pose{transform:none}
+.film-wait{position:fixed;left:50%;bottom:calc(16svh + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:360;pointer-events:none;white-space:nowrap;color:white;background:#15151b;padding:9px 16px;font-weight:800;border-left:5px solid var(--accent);font-size:14px}
+@media(prefers-reduced-motion:no-preference){.film-wait{animation:wait-reveal .18s .22s backwards}}
+@keyframes wait-reveal{from{opacity:0}}
 @media (min-aspect-ratio:109/100){
  .animated-edition .reel .take-strip,.animated-edition .reel .place{top:clamp(10px,2.45%,24px)}
 }

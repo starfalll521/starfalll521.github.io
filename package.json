@@ -1,0 +1,15 @@
+{
+  "name": "b-side-listening-room",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/entries.cjs",
+    "media": "node scripts/media.cjs",
+    "poster": "node scripts/poster.cjs"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "esbuild": "0.28.2",
+    "sharp": "0.35.6"
+  }
+}

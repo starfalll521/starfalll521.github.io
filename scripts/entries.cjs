@@ -2,7 +2,9 @@
 // work without a server rewrite rule. Relative assets also work on a subpath.
 const fs=require('node:fs'),path=require('node:path');
 const dir=path.resolve(process.argv[2]||path.resolve(__dirname,'..'));
-const source=fs.readFileSync(path.join(dir,'index.html'),'utf8');
+const template=fs.readFileSync(path.join(dir,'index.html'),'utf8').replace(/\r\n/g,'\n');
+const source=require('./bundle.cjs')(dir,template);
+if(source!==template)fs.writeFileSync(path.join(dir,'index.html'),source);
 const names=['个人博客','资源库','个人作品','关于我'];
 const pages=['blog','library','works','about'];
 const keys=['notes','links','work','about'];
@@ -15,10 +17,12 @@ for(const [i,slug] of pages.entries()){
    .replace(/<meta property="og:title"[^>]*>/,'<meta property="og:title" content="'+names[i]+' · B 面">')
    .replace(/<meta property="og:description"[^>]*>/,'<meta property="og:description" content="'+descriptions[i]+'">')
    .replaceAll('https://starfalll521.github.io/"','https://starfalll521.github.io/'+slug+'/"')
-   .replace(/^<link rel="preload".*>\s*$/gm,'')
-   .replace('<link rel="stylesheet"', '<link rel="preload" as="image" href="assets/hero'+i+'.webp">\n<link rel="stylesheet"')
+   // Let the browser choose one format per image during HTML scanning.
+   .replace('<body>', '<body>\n<div hidden aria-hidden="true" class="cover-sources">'+[i?'hero'+i:'seat','bg'+i].map(kind=>
+     '<picture><source type="image/avif" srcset="assets/'+kind+'.avif"><img alt="" fetchpriority="high" decoding="async" src="assets/'+kind+'.webp"></picture>'
+   ).join('')+'</div>')
    .replace(/(<(?:script|source|img|link) [^>]*?(?:src|srcset|href)=")(?!data:|https?:|\/|#)/g,'$1../')
-   .replaceAll('fetchpriority="high"','loading="lazy" fetchpriority="low"')
+   .replace('height="852" fetchpriority="high"','height="852" loading="lazy" fetchpriority="low"')
  fs.writeFileSync(path.join(sub,'index.html'),html,'utf8')
 }
 // Old project links still arrive on this origin. The destination always

@@ -28,7 +28,9 @@ const crewDesk=(()=>{
  };
  let W=0,H=0,art=wide,scale=1,originY=0,over=-1,dx=0,dy=0,mx=0,my=0,focusAmount=0;
  let ticking=0,anim=0,layoutFrame=0,prev=0,transition=null,lens=null,startLens=null;
- let angle=0,rpm=0,filmClock=0,grainTime=0;
+ let angle=0,rpm=0,filmClock=0,grainTime=0,moteTimer=0,bounds=null;
+ const rings=pins.map((_,i)=>({x:0,y:0,delay:5.1-i*.63,color:data[i].accent}));
+ let ringRadius=16;
  const sparks=Array.from({length:39},(_,i)=>({
   x:(i*.618034+.37)%1,y:(i*.893131+.1)%1,z:(i*.74317+.39)%1
  }));
@@ -37,6 +39,17 @@ const crewDesk=(()=>{
   ctx.clearRect(0,0,W,H);
   if(less())return;
   filmClock+=dt*.001;
+  // The four staggered locator pulses share this paint. No continuously
+  // animated pseudo-elements or per-frame style reads on a stationary page.
+  if(!splicing)rings.forEach(({x,y,delay,color},i)=>{
+   const t=((filmClock+delay)%5.8)/5.8;
+   if(i===over||t<=.70||t>=.95)return;
+   const amt=(t-.70)*4;
+   ctx.globalAlpha=.84*Math.min(1,amt/.16)*(1-Math.max(0,(amt-.16)/.84))*(over<0?1:.24);
+   ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=1.15;
+   ctx.arc(x,y,ringRadius*(.62+.94*amt*(2-amt)),0,2*Math.PI);ctx.stroke()
+  });
+  ctx.globalAlpha=1;
   for(const p of sparks){
    const d=1.1-p.z,t=filmClock*(.3+.25*d);
    const u=((p.x+.012*t*d)%1),v=((p.y+1-.022*t*d)%1+1)%1;
@@ -82,8 +95,9 @@ const crewDesk=(()=>{
   if(splicing&&startLens)return;
   art.people.forEach((p,i)=>{
    const s=pins[i].style;
-   s.setProperty('--px',clamp(x+p[3]*k,24,W-24)+'px');
-   s.setProperty('--py',clamp(y+p[4]*k,28,H-24)+'px')
+   const ring=rings[i];
+   ring.x=clamp(x+p[3]*k,24,W-24);ring.y=clamp(y+p[4]*k,28,H-24);
+   s.setProperty('--px',ring.x+'px');s.setProperty('--py',ring.y+'px')
   })
  }
  function draw(){
@@ -107,7 +121,8 @@ const crewDesk=(()=>{
  }
  function layout(){
   if(activePage!==-1||!stage.clientWidth||!stage.clientHeight)return;
-  W=stage.clientWidth;H=stage.clientHeight;
+  W=stage.clientWidth;H=stage.clientHeight;bounds=stage.getBoundingClientRect();
+  ringRadius=pins[0].querySelector('i').offsetWidth/2+5;
   art=prefersPortrait.matches?tall:wide;
   scale=Math.max(W/art.w,H/art.h);
   const excess=art.h*scale-H;
@@ -124,8 +139,10 @@ const crewDesk=(()=>{
   Object.assign(vinyl.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'});
   vinyl.tabIndex=y*scale-originY>H-6?-1:0;
   if(over>=0)setFocus(over);
-  const ratio=Math.min(1.7,window.devicePixelRatio||1);
-  dust.width=Math.round(W*ratio);dust.height=Math.round(H*ratio);
+  const ratio=Math.min(1.25,window.devicePixelRatio||1,1800/Math.max(W,H));
+  const width=Math.round(W*ratio),height=Math.round(H*ratio);
+  if(dust.width!==width||dust.height!==height){dust.width=width;dust.height=height}
+  if(less())ctx?.clearRect(0,0,W,H);
   ctx?.setTransform(ratio,0,0,ratio,0,0);
   lens=null;draw();request()
  }
@@ -133,19 +150,25 @@ const crewDesk=(()=>{
   cancelAnimationFrame(layoutFrame);layoutFrame=requestAnimationFrame(layout)
  }
  function request(){
-  if(!ticking&&!document.hidden&&activePage===-1&&!less())ticking=requestAnimationFrame(tick)
+  clearTimeout(moteTimer);
+  if(!ticking&&!document.hidden&&!dialogVisible&&activePage===-1&&!less())ticking=requestAnimationFrame(tick)
  }
  function tick(now){
   ticking=0;
-  if(document.hidden||activePage!==-1||less())return;
-  const dt=prev?clamp(now-prev,1,64):16;
+  if(document.hidden||dialogVisible||activePage!==-1||less())return;
+  const dt=prev?clamp(now-prev,1,110):16;
   prev=now;
-  if(!splicing){
+  const moving=mx!==dx||my!==dy||focusAmount!==(over<0?0:1);
+  if(moving&&!splicing){
    const damp=(a,b)=>Math.abs(a-b)<.0008?b:mix(a,b,1-Math.exp(-dt/142));
    mx=damp(mx,dx);my=damp(my,dy);focusAmount=damp(focusAmount,over<0?0:1);
    draw()
   }
-  rotate(dt);grainTime+=dt;if(grainTime>32){motes(grainTime);grainTime=0}request()
+  rotate(dt);grainTime+=dt;
+  if(grainTime>=32){motes(grainTime);grainTime=0}
+  // Keep touch, camera and record motion responsive. Only dust needs an idle tick.
+  if((moving&&!splicing)||!audio.paused||rpm>=.002)request();
+  else moteTimer=setTimeout(request,W<720?50:32)
  }
   function wire(el,i){
   el.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')enter(i)});
@@ -153,7 +176,7 @@ const crewDesk=(()=>{
  }
  labels.forEach((el,i)=>{
   el.id='meet-'+data[i].key;el.style.setProperty('--key',data[i].accent);
-  pins[i].style.setProperty('--tone',data[i].accent);pins[i].style.setProperty('--offset',(-5.1+i*.63)+'s');wire(el,i);
+  pins[i].style.setProperty('--tone',data[i].accent);wire(el,i);
   el.addEventListener('focus',()=>{if(el.matches(':focus-visible'))enter(i)});
   el.addEventListener('blur',()=>enter(-1))
  });
@@ -170,7 +193,7 @@ const crewDesk=(()=>{
  }
  stage.addEventListener('pointermove',e=>{
   if(e.pointerType==='touch'||less()||splicing)return;
-  const r=stage.getBoundingClientRect();
+  const r=bounds||stage.getBoundingClientRect();
   dx=clamp((e.clientX-r.left)/W*2-1,-1,1);
   dy=clamp((e.clientY-r.top)/H*2-1,-1,1);request()
  },{passive:true});
@@ -188,7 +211,7 @@ const crewDesk=(()=>{
  }
  cap.onclick=()=>$('#motion').click();
  function activate(i){
-  cancelAnimationFrame(ticking);ticking=prev=0;
+  clearTimeout(moteTimer);cancelAnimationFrame(ticking);ticking=prev=0;
   mx=my=dx=dy=focusAmount=0;
   if(i===-1){layout();invalidate();discState()}
  }
@@ -237,6 +260,7 @@ const crewDesk=(()=>{
  addEventListener('resize',invalidate,{passive:true});
  if('ResizeObserver' in window)new ResizeObserver(invalidate).observe(stage);
  document.fonts.ready.then(invalidate);
+ document.addEventListener('bside-dialog',()=>{prev=0;request()});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&activePage===-1){invalidate();request()}});
  onMotion();
  prefersPortrait.addEventListener('change',invalidate);

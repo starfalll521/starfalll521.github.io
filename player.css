@@ -53,7 +53,7 @@
 .q-disc i:after{content:"";position:absolute;bottom:12%;width:40%;left:30%;height:7%;background:#181719}
 @keyframes record-loop{to{transform:rotate(360deg)}}
 #qq-record.on .q-disc{animation:record-loop 3.8s linear infinite}
-#q-sleeve,.q-thumb{display:block;position:relative;overflow:hidden;background:#fa84af url('assets/booth.webp') 50% 42% /cover}
+#q-sleeve,.q-thumb{display:block;position:relative;overflow:hidden;background:radial-gradient(circle,#17171a 4%,#fa84af 5% 25%,#17171a 26% 51%,#303034 52% 54%,#17171a 55% 63%,#fa84af 64%)}
 #q-sleeve{height:100%;aspect-ratio:1;box-shadow:4px 4px 7px #0005;position:absolute;left:0;bottom:0}
 #q-sleeve img,.q-thumb img{display:block;width:100%;height:100%;object-fit:cover}
 .q-title{min-width:0;flex:1}

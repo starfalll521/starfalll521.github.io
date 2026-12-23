@@ -11,7 +11,7 @@ function jumpTo(id,playAfter=false){
  const index=volumes.at(id);
  const switching=(home?-1:index)!==activePage;
  const delta=switching?Infinity:destY(dest)-scrollY,distance=Math.abs(delta);
- if(index>=0){preloadRole(index);motionDesk.prepare(index)}
+ if(index>=0){preloadRole(index);motionDesk.prepare(index,!solo||!!playAfter)}
  function go(){
   if(n!==jumpSeq)return;
   scrollToTarget(id,true,true);syncScroll();
@@ -72,6 +72,7 @@ document.addEventListener('keydown',e=>{
   e.preventDefault();++jumpSeq;crewDesk.cancel();motionDesk.stop();scrollToTarget('links',true,true);$('#q').focus({preventScroll:true})
  }
 });
+const readingLine=$('.bar .progress'),nativeLine=CSS.supports('animation-timeline:scroll(root block)');
 let frame;
 function syncScroll(){
  frame=0;
@@ -79,13 +80,9 @@ function syncScroll(){
   const r=$('#groove').getBoundingClientRect();
   if(r.bottom<=$('.bar').offsetHeight||r.top>=innerHeight)stopBeats()
  }
- if(activePage>=0){
-  const b=coverBase(activePage).getBoundingClientRect();
-  issues[activePage].h.classList.toggle('away',b.bottom<=0||b.top>=innerHeight)
- }
- $('.bar').style.setProperty('--read',clamp(scrollY/Math.max(1,root.scrollHeight-innerHeight),0,1))
+ if(!nativeLine&&readingLine)readingLine.style.transform='scaleX('+clamp(scrollY/Math.max(1,root.scrollHeight-innerHeight),0,1)+')'
 }
-function onScroll(){if(!frame)frame=requestAnimationFrame(syncScroll)}
+function onScroll(){if(!frame&&(!nativeLine||running))frame=requestAnimationFrame(syncScroll)}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
 if('IntersectionObserver'in window&&!less()){
  const observer=new IntersectionObserver(entries=>{
@@ -135,7 +132,15 @@ volumes.replace(volumes.current(),history.state);
 if(!history.state?.page||location.hash.startsWith('#read/')||!window.motionDesk?.restore(false))route();
 else syncScroll();
 if(!less()&&activePage>=0)issues[activePage].h.classList.add('landing');
-for(const {el} of issues)el.querySelector('.rail').addEventListener('pointerenter',()=>[1,2,3].forEach(preloadRole),{once:true});
+// Start the chosen cover on contact, including the transparent character hit areas.
+document.addEventListener('pointerdown',event=>{
+ if(event.button!==0||!event.isPrimary||dialogVisible)return;
+ const target=event.target.closest?.('[data-face],.crew-label,.rail [data-dir],.rail [data-page]');
+ if(!target)return;
+ const d=target.dataset;
+ const index=d.dir?(cur+Number(d.dir)+4)%4:Number(d.face??d.role??d.page);
+ preloadRole(index)
+},{passive:true});
 
 // Share a public location only. Local preferences and drafts stay in this browser.
 $('.share-link').addEventListener('click',()=>{

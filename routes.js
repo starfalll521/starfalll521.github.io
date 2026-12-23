@@ -7,13 +7,29 @@ const volumes=(()=>{
  // Keep picture sources relative to the site, even after history.pushState
  // changes the document directory before a lazy load or screen rotation.
  if(!file){
-  const phone=document.querySelector('.room-shot source');
+  for(const src of document.querySelectorAll('.room-shot source[srcset]')){
+   src.srcset=new URL(src.getAttribute('srcset'),document.baseURI).pathname;
+  }
   const wide=document.querySelector('.room-shot img');
-  if(phone)phone.srcset=base+'assets/booth-phone.webp';
-  if(wide)wide.src=base+'assets/booth.webp';
-  document.querySelectorAll('link[rel="preload"][as="image"]').forEach(link=>{
-   link.setAttribute('href',link.href);
-  });
+  if(wide){
+   // A failed transfer of the selected AVIF does not make <picture>
+   // automatically try its WebP sources. Keep a usable cover on retry.
+   const fallback=()=>{
+    if(wide.currentSrc.endsWith('.avif')){
+     wide.parentElement.querySelectorAll('source[type="image/avif"]').forEach(s=>s.remove())
+    }
+   };
+   wide.addEventListener('error',fallback);
+   if(wide.complete&&!wide.naturalWidth)fallback();
+   wide.src=base+'assets/booth.webp'
+  }
+  // Directory entries have two early picture sources. Stabilise their
+  // URLs too, before the first navigation changes the relative base.
+  for(const img of document.querySelectorAll('.cover-sources img')){
+   const source=img.previousElementSibling;
+   source.srcset=new URL(source.srcset,document.baseURI).pathname;
+   img.setAttribute('src',img.src)
+  }
  }
  const at=(id)=>{
   if(!id||id==='home'||id==='cover')return -1;

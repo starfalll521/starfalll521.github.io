@@ -16,10 +16,11 @@ html.in-lot,html.in-lot body{margin:0;overflow:hidden;background:#100f0e}
 #home .room-optics:not([style]) button{display:none}
 </style>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='0' y='0' height='40' width='40' fill='%23161619'/%3E%3Cpath transform='translate(11,4) skewX(-10) scale(.8)' fill='%23ff84ac' fill-rule='evenodd' d='M0 0h18q10 0 10 10 0 7-6 9 7 1 7 10 0 11-11 11H0zm10 8v8h4q4 0 4-4 0-4-4-4zm0 15v9h4q5 0 5-5 0-4-5-4z'/%3E%3C/svg%3E">
-
-
-<link rel="preload" as="image" href="../assets/hero3.webp">
-<link rel="stylesheet" href="../cover.css?v=frame3"><link rel="stylesheet" href="../home.css?v=frame3"><link rel="stylesheet" href="../responsive.css"><link rel="stylesheet" href="../motion.css"><link rel="stylesheet" href="../press.css"><link rel="stylesheet" href="../flow.css"><link rel="stylesheet" href="../crew.css?v=booth2"><link rel="stylesheet" href="../player.css?v=needle3">
+<script>window.bsideCodec=new Image();window.bsideCodec.src="data:image/avif;base64,AAAAHGZ0eXBhdmlmAAAAAG1pZjFhdmlmbWlhZgAAANZtZXRhAAAAAAAAACFoZGxyAAAAAAAAAABwaWN0AAAAAAAAAAAAAAAAAAAAACJpbG9jAAAAAERAAAEAAQAAAAAA+gABAAAAAAAAAB0AAAAjaWluZgAAAAAAAQAAABVpbmZlAgAAAAABAABhdjAxAAAAAA5waXRtAAAAAAABAAAAVmlwcnAAAAA4aXBjbwAAAAxhdjFDgSACAAAAABRpc3BlAAAAAAAAAAEAAAABAAAAEHBpeGkAAAAAAwgICAAAABZpcG1hAAAAAAAAAAEAAQOBAgMAAAAlbWRhdBIACgc4AAaQENBpMhAcQmLk4AAWAACQNY48fohQ"</script>
+<!-- B-side build -->
+<link rel="stylesheet" href="../bside.bundle.css?v=aea71bfcc25e">
+<script defer src="../bside.bundle.js?v=f5b2523443df"></script>
+<!-- End build -->
 <link rel="canonical" href="https://starfalll521.github.io/about/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="zh_CN">
@@ -34,6 +35,7 @@ html.in-lot,html.in-lot body{margin:0;overflow:hidden;background:#100f0e}
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
+<div hidden aria-hidden="true" class="cover-sources"><picture><source type="image/avif" srcset="../assets/hero3.avif"><img alt="" fetchpriority="high" decoding="async" src="../assets/hero3.webp"></picture><picture><source type="image/avif" srcset="../assets/bg3.avif"><img alt="" fetchpriority="high" decoding="async" src="../assets/bg3.webp"></picture></div>
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true"><defs>
 <symbol id="arr" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
 <symbol id="long" viewBox="0 0 40 20"><path d="M1 10h36M29 2l8 8-8 8"/></symbol>
@@ -81,7 +83,9 @@ html.in-lot,html.in-lot body{margin:0;overflow:hidden;background:#100f0e}
  <div class="room-stage">
   <div class="room-optics">
    <picture class="room-shot">
+    <source type="image/avif" media="(max-aspect-ratio:1/1)" srcset="../assets/booth-phone.avif">
     <source media="(max-aspect-ratio:1/1)" srcset="../assets/booth-phone.webp">
+    <source type="image/avif" srcset="../assets/booth.avif">
     <img width="1846" height="852" loading="lazy" fetchpriority="low" draggable="false" alt="午后唱片店，黑粉长发女生倚着柜台，绿耳机女生调音，白发滑手举起唱片封套，紫辫女生听着音乐。" src="../assets/booth.webp">
    </picture>
    <div class="room-falloff" aria-hidden="true"></div>
@@ -279,5 +283,4 @@ html.in-lot,html.in-lot body{margin:0;overflow:hidden;background:#100f0e}
 <audio id="audio" preload="none"></audio>
 <div id="jump-cut" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
 <div class="toast" role="status" aria-live="polite"></div>
-<script src="../cuts.js"></script><script src="../content.js"></script><script src="../routes.js?v=booth2"></script><script src="../core.js?v=booth2"></script><script src="../journal.js?v=needle1"></script><script src="../catalog.js?v=booth2"></script><script src="../sound.js?v=needle3"></script><script src="../qq.js?v=needle3"></script><script src="../work.js"></script><script src="../assets/gsap.min.js"></script><script src="../assets/ScrollTrigger.min.js"></script><script src="../stage.js"></script><script src="../wind.js"></script><script src="../rooftop.js"></script><script src="../stereo.js"></script><script src="../lift.js"></script><script src="../rain.js"></script><script src="../lens.js"></script><script src="../props.js"></script><script src="../motion.js?v=needle2"></script><script src="../edition.js"></script><script src="../press.js"></script><script src="../studio.js"></script><script src="../crew.js?v=booth2"></script><script src="../main.js?v=booth2"></script>
 </body></html>

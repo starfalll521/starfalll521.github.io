@@ -19,7 +19,11 @@
 
 前端由 GitHub Pages 托管。克隆仓库后，在仓库根目录运行 `python -m http.server 8080 --bind 127.0.0.1`，打开 [本机预览](http://127.0.0.1:8080/)。
 
-网站标题、版面和对话框写在 `index.html`。修改它后，运行 `node scripts/entries.cjs`，同步生成四个栏目入口。文章和人物资料在 `content.js`，分镜动画在 `motion.js`，作品制作工具在 `studio.js`。站内资源路径支持项目子目录。
+网站标题、版面和对话框在 `index.html`，文章和人物资料在 `content.js`，分镜动画在 `motion.js`，作品制作工具在 `studio.js`。
+
+仓库已包含可直接预览的成品。修改源码时，先用 Node.js 24 运行一次 `npm ci`。每次改动 HTML、CSS 或 JavaScript 后运行 `npm run build`，同步提交生成的 `bside.bundle.css`、`bside.bundle.js` 和五个入口页。构建会按文件内容更新版本号。不要直接修改合并后的文件。
+
+需要重新压缩素材时，可运行 `npm run media -- <原始PNG目录>`。若个别原图只在本地存放，未提供该目录时会保留仓库里对应的 AVIF。修改纸飞机的人物、动作或开场坐姿之后，再运行 `npm run poster` 生成手机和桌面共用的静态首帧。网页优先加载 AVIF，兼容旧浏览器的 WebP 和提供下载的原图仍分别保留。
 
 ## 音乐与数据
 

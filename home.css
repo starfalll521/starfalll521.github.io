@@ -31,6 +31,10 @@ input,button,textarea,summary,a{touch-action:manipulation}
 .tabs a:hover:not([aria-current=true]){color:inherit}
 .tabs a:before{background:var(--inktype,var(--accent))}
 .tabs a:nth-child(1){--inktype:var(--pink)}.tabs a:nth-child(2){--inktype:var(--green)}.tabs a:nth-child(3){--inktype:var(--blue)}.tabs a:nth-child(4){--inktype:var(--purple)}
+@keyframes reading-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@supports(animation-timeline:scroll(root block)){
+ .bar .progress{animation:reading-progress auto linear both;animation-timeline:scroll(root block)}
+}
 .progress{height:3px;background:var(--accent);position:absolute;bottom:-2px;left:0;width:100%;transform:scaleX(var(--read,0));transform-origin:left;transition:background .2s}
 .player{min-width:135px;justify-content:end;font:800 .94rem var(--sans);gap:10px}
 .record{position:relative;width:32px;height:32px;transform:rotate(-22deg);flex:none;box-shadow:0 0 0 1px #171719}

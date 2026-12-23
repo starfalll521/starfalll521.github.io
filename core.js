@@ -12,11 +12,24 @@ const crewOriginal=name=>({
  wide:media[31]||localArt('crew-wide.png'),tall:media[32]||localArt('crew-tall.png'),
  booth:media[33]||localArt('booth.png'),phone:media[34]||localArt('booth-phone.png')
 }[name]);
-const webImage=url=>window.bsideMedia?url:url.replace(/\.png$/,'.webp');
+const avifReady=!!window.bsideCodec?.naturalWidth;
+const webImage=url=>{
+ if(window.bsideMedia)return url;
+ const compact=avifReady&&/\/(?:seat|booth(?:-phone)?|(?:hero|sheet|bg|detail|mid)[0-3]|art[456])\.png$/.test(url);
+ return url.replace(/\.png$/,compact?'.avif':'.webp')
+};
+let dialogVisible=false;
+new MutationObserver(()=>{
+ const open=!!$('dialog[open]');
+ if(dialogVisible===open)return;
+ dialogVisible=open;
+ document.dispatchEvent(new Event('bside-dialog'))
+}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']});
 const images=sourceImage.map(webImage);
 const sourceScene=['hero','sheet','bg','detail','mid'].flatMap((type,j)=>data.map((_,i)=>media[11+j*4+i]||localArt(type+i+'.png')));
 const sceneFiles=sourceScene.map(webImage);
 const covers=sceneFiles.slice(0,4);
+if(!window.bsideMedia)covers[0]=webImage(localArt('seat.png'));
 for(let i=0;i<4;i++){
  root.style.setProperty('--pose'+i,'url("'+covers[i]+'")');
  root.style.setProperty('--scene'+i,'url("'+sceneFiles[8+i]+'")');
@@ -118,11 +131,12 @@ const issues=data.map((a,i)=>{
  parts.issue.textContent='VOL. '+a.tag;parts.strap.textContent=a.strap;parts.word.textContent=a.word;
  parts.num.textContent=a.tag;parts.title.textContent=a.zh;parts.desc.textContent=a.headline;parts.edge.textContent='SIDE B  /  '+a.tag;
  parts.pin.innerHTML=mark(i);
- parts.paper.src=parts.proof.querySelector('img').src=images[a.img];
  parts.sil.setAttribute('d',cuts[i]);
- const pose=parts.pose;pose.loading=i===volumes.start?'eager':'lazy';
- pose.onerror=()=>{pose.hidden=true;parts.full.setAttribute('href',images[i])};
- pose.src=covers[i];
+ const pose=parts.pose;
+ pose.onerror=()=>{
+  if(pose.src.endsWith('.avif')){pose.src=pose.src.replace(/\.avif$/,'.webp');return}
+  pose.hidden=true;parts.full.setAttribute('href',images[i])
+ };
  parts.art.setAttribute('aria-label','放大'+a.who+'动作稿');
  parts.enter.href='#'+a.key;
  parts.enter.querySelector('span').textContent=['直接读博客','直达资源库','直接看作品','认识站主'][i];
@@ -161,9 +175,21 @@ function recordPage(id,replace=false){
 }
 function preloadRole(i){
  if(!issues[i])return;
- const pic=issues[i].parts.pose;
- pic.loading='eager';
- return pic.decode().catch(()=>{})
+ const issue=issues[i],parts=issue.parts,pic=parts.pose;
+ if(!issue.loading){
+  pic.fetchPriority='high';pic.loading='eager';pic.src=covers[i];
+  issue.loading=pic.decode().catch(()=>{})
+ }
+ return issue.loading
+}
+function loadPrint(i){
+ const {paper,proof}=issues[i].parts;
+ if(paper.hasAttribute('src'))return;
+ for(const img of [paper,proof.querySelector('img')]){
+  img.fetchPriority='low';
+  img.onerror=()=>{if(img.src.endsWith('.avif'))img.src=img.src.replace(/\.avif$/,'.webp')};
+  img.src=images[data[i].img]
+ }
 }
 function coverBase(i){return issues[i].el.closest('.runway')||issues[i].el}
 function destination(id){
@@ -184,7 +210,7 @@ function scrollToTarget(id,write=true,instant=false){
  const i=data.findIndex(a=>a.key===(solo?id.slice(6):id));
  if(write)recordPage(home?'home':id);
  if(home||i>=0)changeVolume(home?-1:i);
- if(i>=0){window.motionDesk?.prepare(i);if(solo)preloadRole(i)}
+ if(i>=0){preloadRole(i);window.motionDesk?.prepare(i,!solo)}
  const top=destY(el);
  window.scrollTo({top,behavior:!instant&&!less()?'smooth':'instant'});
  if(instant)window.motionDesk?.settle();

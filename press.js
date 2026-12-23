@@ -13,6 +13,14 @@
  const files=$('#results'),stack=$('.dossier'),slip=$('.folder-card>div');
  const hot=document.createElement('button');hot.type='button';hot.className='shelf-peek';stack.append(hot);
  let selection=null,tiny=null;
+ let nearShelf=!('IntersectionObserver' in window),pendingCover=null;
+ if(!nearShelf){
+  const reveal=new IntersectionObserver(entries=>{
+   if(!entries.some(entry=>entry.isIntersecting))return;
+   nearShelf=true;reveal.disconnect();pendingCover?.();pendingCover=null
+  },{rootMargin:'650px 0px'});
+  reveal.observe(stack)
+ }
  const noteCels=[[0,4,1],[1,5,6,2],[2,7,3],[0,4,1,5]];
  function cel(node,person,frame){
   const id=frame%4;
@@ -55,7 +63,7 @@
   const empty=!row;
   const has=!!row&&row.kind==='本机',type=has?'LOCAL':row?.ext||'';
   if(selection===row&&shown!=null)return;
-  selection=row;
+  selection=row;pendingCover=null;
   if(tiny){URL.revokeObjectURL(tiny);tiny=null}
   shown=row?.id||null;
   stack.dataset.showing=shown||'';
@@ -84,7 +92,9 @@
    }ex()
   }else if(row.crew){
    const cover=webImage(crewOriginal(row.crew));
-   slip.style.background='url("'+cover+'") center 17% / cover no-repeat, var(--paper)'
+   const showCover=()=>{slip.style.background='url("'+cover+'") center 17% / cover no-repeat, var(--paper)'};
+   if(nearShelf)showCover();
+   else{slip.style.background='var(--paper)';pendingCover=showCover}
   }else if(row.art!=null){
    const i=row.art;
    slip.style.background='var(--art'+i+') center '+(i===5?'20%':'4%')+' / '+(i===5?'116%':'105%')+' auto no-repeat, var(--paper)'

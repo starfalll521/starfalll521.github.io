@@ -23,15 +23,14 @@ function artScene(i){
  const c=spec[i],a=data[i],chapter=sections[i],previous=issues[i].el;
  const row=el('div','runway runway-'+i),pin=el('div','hold'),reel=el('section','reel frame-'+i);
  row.hidden=i!==activePage;
- const loading=activePage===i?'eager':'lazy';
  row.style.setProperty('--travel',c.run+'svh');
  reel.style.cssText='--accent:'+a.accent+';--hub:var(--scene'+i+');--cast:var(--sheet'+i+');--catch:var(--pose'+i+');--detail:url("'+sceneFiles[12+i]+'")';
  reel.id='film-'+a.key;
  reel.setAttribute('aria-label','第'+(i+1)+'幕，'+c.title+'。'+c.desc);
  reel.innerHTML='<div class="projector"><div class="matte cut" aria-hidden="true"></div><div class="inkblade cut" aria-hidden="true"></div><div class="exposure cut">'+
- '<div class="live-picture" aria-hidden="true"><div class="scenery"><img class="distant" src="'+sceneFiles[8+i]+'" alt="" loading="'+loading+'" decoding="async" fetchpriority="'+(i!==activePage?'low':'auto')+'"></div>'+
+ '<div class="live-picture" aria-hidden="true"><div class="scenery"><img class="distant" alt="" decoding="async"></div>'+
  '<div class="light"></div><div class="dot-tone"></div><div class="film-type"><div class="title-size">'+drawTitle(i)+'</div></div>'+
- '<div class="character"><div class="sprite"><img src="'+sceneFiles[4+i]+'" alt="" loading="'+loading+'" decoding="async" fetchpriority="'+(i!==activePage?'low':'auto')+'"><img class="extra-cels" src="'+sceneFiles[16+i]+'" alt="" loading="'+loading+'" decoding="async" fetchpriority="'+(i?'low':'auto')+'"></div></div>'+
+ '<div class="character"><div class="sprite"><img alt="" decoding="async"><img class="extra-cels" alt="" decoding="async"></div></div>'+
  '<canvas class="action-stage" hidden></canvas><canvas class="effects"></canvas><div class="safe-edge"></div><div class="cutaway" hidden><div class="scope"><i></i></div></div></div>'+
  '<div class="cinema-ui"><div class="corner" aria-hidden="true"><i></i>'+c.label+'<span>'+c.time+'</span></div>'+
  '<div class="film-controls"><button class="reprise" aria-label="重播'+c.title+'">'+pictogram+'重播</button><div class="film-track" aria-hidden="true"><div></div>'+c.beat.map(t=>'<i style="left:'+((t-.272)/.728*100)+'%"></i>').join('')+'</div><a href="#'+a.key+'" class="jump-cue">'+a.zh+'</a></div></div></div></div>';
@@ -48,14 +47,8 @@ function artScene(i){
  sprite:get('sprite img'),bridge:get('extra-cels'),cutaway:get('cutaway'),landscape:get('scope i'),light:get('light'),word:get('film-type'),title:get('calligraphy'),strap:get('title-cut'),one:get('line-0'),two:get('line-1'),
  meter:get('film-track div'),reprise:get('reprise'),controls:get('cinema-ui'),clock:{p:0},beat:-1,small:false,w:0,h:0,over:0,seed:0,
  paper:issues[i].parts.paper,outArt:sel(previous,'.hero-zoom'),outTitle:sel(previous,'.headline'),stamp:sel(previous,'.ink'),pending:false};
- env.actor.style.visibility='hidden';
- for(const image of [env.sprite,env.bridge]){
-  image.addEventListener('load',()=>warm(env));
-  image.addEventListener('error',()=>{
-   env.actor.style.visibility='';
-   if(!i)hero.classList.remove('pending-seat')
-  })
- }
+ // An early swipe can show the cover pose while its moving layers arrive.
+ env.actor.classList.add('waiting-pose');
  env.reprise.addEventListener('click',()=>togglePlay(env));
  replay.addEventListener('click',()=>selectTake(env,env));
  return env
@@ -64,29 +57,81 @@ const scenes=spec.map((_,i)=>artScene(i));
 let playing=null,player=null,progressId=0,canMove=false,refreshFrame=0;
 const noAnimation=()=>less()||!Stage||!G;
 if(G&&Stage){G.registerPlugin(Stage);Stage.clearScrollMemory('manual');Stage.config({ignoreMobileResize:true})}
-// Only warm the next nearby locations. The first cover receives priority over the later reels.
-function prepare(i){
- const s=scenes[i];if(!s)return;
- s.chapter.classList.remove('pending-ink');
- if(s.warmed)return;
- s.warmed=true;
- s.reel.querySelectorAll('img').forEach(p=>p.loading='eager');
- const closeup=new Image();closeup.fetchPriority='low';closeup.src=sceneFiles[12+i];s.detailPhoto=closeup;
- if(s.sprite.complete&&s.bridge.complete)requestAnimationFrame(()=>warm(s))
+// A cover needs only the still and the location. Load action sheets after
+// those two images, or immediately when a reader asks to play or scroll.
+function loadFrame(img,url,priority='auto'){
+ return new Promise(resolve=>{
+  img.fetchPriority=priority;
+  const finish=ok=>{img.onload=img.onerror=null;resolve(ok)};
+  img.decoding='async';
+  img.onload=()=>{
+   if(!img.decode){finish(true);return}
+   img.decode().then(()=>finish(true),()=>finish(!!img.naturalWidth))
+  };
+  img.onerror=()=>{
+   if(img.src.endsWith('.avif')){
+    img.src=img.src.replace(/\.avif$/,'.webp');
+    const bg=url.match(/\/bg([0-3])\.avif$/);
+    if(bg)root.style.setProperty('--scene'+bg[1],'url("'+img.src+'")');
+    return
+   }
+   finish(false)
+  };
+  img.src=url
+ })
 }
-hero.classList.add('pending-seat');
+function prepare(i,urgent=true){
+ const s=scenes[i];if(!s)return;
+ if(!s.location){
+  s.chapter.classList.remove('pending-ink');
+  s.distant=sel(s.reel,'.distant');
+  s.location=loadFrame(s.distant,sceneFiles[8+i],'high');
+ }
+ if(s.warmed)return s.warmed;
+ if(!urgent){
+  if(!s.queued){
+   s.queued=true;
+   Promise.all([preloadRole(i),s.location]).then(()=>{
+    s.queued=false;
+    if(!single(s))return;
+    loadPrint(i);
+    if(!navigator.connection?.saveData)prepare(i)
+   })
+  }
+  return
+ }
+ loadPrint(i);
+ const frames=[loadFrame(s.sprite,sceneFiles[4+i]),loadFrame(s.bridge,sceneFiles[16+i])];
+ if(!i)frames.push(loadFrame(rail,sceneFiles[0]));
+ s.warmed=Promise.all(frames).then(results=>{
+  s.decoded=results[0]&&results[1];
+  if(results[0])s.actor.classList.remove('waiting-pose');
+  warm(s);
+  return !!s.rig
+ });
+ return s.warmed
+}
+function closeup(s){
+ if(s.detailPhoto)return;
+ const img=s.detailPhoto=new Image();
+ img.fetchPriority='low';img.src=sceneFiles[12+s.i]
+}
 function single(s){return s.i===activePage}
 function measure(s){
  const {pin,screen,canvas,ctx,row,actor}=s;
  if(s.i===3)root.style.setProperty('--end-height',$('.tail').offsetHeight+'px');
  const actual=pin.offsetHeight;
- row.style.setProperty('--hold-height',actual+'px');
  s.w=screen.offsetWidth;s.h=screen.offsetHeight;s.small=s.w<=s.h*1.09;
  s.side=actor.offsetWidth||s.side;
+ if(s.holdHeight!==actual){s.holdHeight=actual;row.style.setProperty('--hold-height',actual+'px')}
  if(!s.i)frameOpening(s);
  const ratio=Math.min(1.85,devicePixelRatio||1,2048/Math.max(1,s.w,s.h));
  const w=Math.round(ratio*s.w),h=Math.round(ratio*s.h);
- if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;ctx.setTransform(ratio,0,0,ratio,0,0)}
+ // The character keeps its full resolution. The separate rain and dust
+ // layer uses fewer pixels on small displays.
+ const fx=s.w<750?Math.min(ratio,1.3):ratio;
+ const fw=Math.round(fx*s.w),fh=Math.round(fx*s.h);
+ if(canvas.width!==fw||canvas.height!==fh){canvas.width=fw;canvas.height=fh;ctx.setTransform(fx,0,0,fx,0,0)}
  if(s.figure.width!==w||s.figure.height!==h){
   s.figure.width=w;s.figure.height=h;s.art.setTransform(ratio,0,0,ratio,0,0)
  }
@@ -142,20 +187,20 @@ const drawings=[
 // Mount the seated crop once. It uses exactly the same registration as
 // the first moving pose, so the wipe only cuts the environment, never her.
 const frontArt=sel(coverset,'.hero-zoom');
-const still=el('canvas','cover-performer'),rail=new Image();
-still.width=1050;still.height=1575;
-still.setAttribute('aria-hidden','true');
-rail.fetchPriority='high';rail.src=sceneFiles[0];
+const bakedSeat=!window.bsideMedia;
+const still=bakedSeat?issues[0].parts.pose:el('canvas','cover-performer'),rail=new Image();
+if(bakedSeat)hero.classList.add('one-take');
 function mount(s){
  if(!s||s.i||s.seat||!s.rig||!rail.naturalWidth)return;
  s.seat=BStage.makeSeat(s.rig,rail);
- s.rig.draw(still.getContext('2d'),0,1050,1575,0,'seat',s.seat.cover(0,0,3));
- frontArt.append(still);
- hero.classList.remove('pending-seat');hero.classList.add('one-take');
- frameOpening(s)
+ if(!bakedSeat){
+  still.width=1050;still.height=1575;still.setAttribute('aria-hidden','true');
+  s.rig.draw(still.getContext('2d'),0,1050,1575,0,'seat',s.seat.cover(0,0,3));
+  frontArt.append(still);hero.classList.add('one-take','with-canvas')
+ }
+ if(single(s)&&s.w)frameOpening(s)
 }
 rail.addEventListener('load',()=>mount(scenes[0]));
-rail.addEventListener('error',()=>hero.classList.remove('pending-seat'));
 function frameOpening(s){
  if(!s.seat)return;
  const r=$('#art').getBoundingClientRect(),base=s.screen.getBoundingClientRect();
@@ -183,26 +228,26 @@ function bridge(s,t){
 }
 function ready(s){
  if(s.rig)return s.rig;
- if(!s.sprite.complete||!s.sprite.naturalWidth||!s.bridge.complete||!s.bridge.naturalWidth)return null;
+ if(!s.decoded)return null;
  s.rig=BStage.build(s.i,s.sprite,s.bridge);
  mount(s);return s.rig
 }
 async function artwork(i){
  const s=scenes[i];
  prepare(i);
- if(!ready(s))await Promise.all([s.sprite.decode(),s.bridge.decode()]);
+ if(!ready(s))await s.warmed;
  const scene=ready(s);
  if(!scene)throw Error('Missing source artwork');
  return scene
 }
 function warm(s){
  if(!ready(s))return;
- if(s.w&&s.reel.hasAttribute('data-visible'))compose(s,s.clock.p,s.over)
+ if(single(s)&&s.w&&s.reel.hasAttribute('data-visible'))compose(s,s.clock.p,s.over)
 }
 function panels(s,p,tail){
  const {i,w,h}=s,side=i===0?1:-1;
  const k=canMove?smooth(range(tail,.075,.47)):0;
- s.cutaway.hidden=k<=.001;
+ if(s.cutaway.hidden!==(k<=.001))s.cutaway.hidden=k<=.001;
  if(k>0){
   transform(s.cutaway,move((1-k)*w*side*.134,(1-k)*h*.136));
   s.cutaway.style.clipPath='polygon('+(side>0?105-(112*k):-2)+'% 0,'+(side>0?102:-12+124*k)+'% 0,'+(side>0?102:110*k)+'% 100%,'+(side>0?117-(117*k):-2)+'% 100%)';
@@ -229,7 +274,7 @@ function compose(s,p,tail){
   context.clearRect(0,0,w,h);
   const intro=bridge(s,t);
   view=rig.draw(context,t,w,h,tail,'stage',intro);
-  s.figure.hidden=false;
+  if(s.figure.hidden)s.figure.hidden=false;
   if(!s.actor.hidden)s.actor.hidden=true
  }else{
   view=BStage.layouts[i](t,w,h,tail,'stage');
@@ -251,7 +296,8 @@ const PI=Math.PI;
 function bezier(a,b,c,d,t){return a*(1-t)**3+3*b*t*(1-t)**2+3*c*t*t*(1-t)+d*t*t*t}
 function fly(s){
  const {w,h,small,state:{b,tail:t,angle,prop,angleD,dartSize,roll}}=s;
- courier.hidden=!(t>0&&t<.998&&canMove&&prop);
+ const outside=!(t>0&&t<.998&&canMove&&prop);
+ if(courier.hidden!==outside)courier.hidden=outside;
  if(courier.hidden)return;
  // It holds its heading as the page takes over, then glides beyond the right edge.
  const x=bezier(prop[0],w*.928,w*1.02,w*1.18,t);
@@ -266,23 +312,26 @@ function fly(s){
 }
 function paint(s,p,now=performance.now()){
  const {ctx,w,h}=s;if(!ctx||!w||!h)return;
+ s.lastPaint=now;
  ctx.clearRect(0,0,w,h);
  BStage.weather(s,p,canMove?now*.001:0);
  if(!s.i)fly(s)
 }
-let live=null,showId=0,prev=0;
+let live=null,showId=0;
 function atmosphere(now){
- if(!live||!canMove||document.hidden){showId=0;return}
- if(now-prev>40&&!$('dialog[open]')){prev=now;paint(live,live.clock.p,now)}
+ if(!live||!canMove||document.hidden||dialogVisible){showId=0;return}
+ if(now-(live.lastPaint||0)>40)paint(live,live.clock.p,now)
  showId=requestAnimationFrame(atmosphere)
 }
 function ambient(s){
  if(live===s&&showId)return;
  live=s;
- if(!showId&&s&&s.i!==2&&canMove)showId=requestAnimationFrame(atmosphere);
+ if(!showId&&s&&s.i!==2&&canMove&&!dialogVisible&&!document.hidden)showId=requestAnimationFrame(atmosphere);
  if((!s||s.i===2)&&showId){cancelAnimationFrame(showId);showId=0}
 }
-document.addEventListener('visibilitychange',()=>{if(live&&!document.hidden)ambient(live)});
+for(const event of ['visibilitychange','bside-dialog'])document.addEventListener(event,()=>{
+ if(live&&!document.hidden&&!dialogVisible)ambient(live)
+});
 
 function handoff(s,t){
  const {chapter,coat,i}=s;
@@ -312,6 +361,7 @@ function sample(s,r,force=false){
  const dist=s.dist||1, traveled=r*(dist+s.h);
  const p=canMove?fit(traveled/dist):.65,tail=canMove?fit((traveled-dist)/s.h):0;
  if(!force&&p===s.clock.p&&tail===s.over)return;
+ const opening=force||p<.292||s.clock.p<.292;
  s.clock.p=p;s.over=tail;
  const here=p>.00001&&tail<1,focus=(!canMove||p>=.27)&&tail<.095;
  const opaque=canMove&&p>=.292;
@@ -319,9 +369,9 @@ function sample(s,r,force=false){
  reel.toggleAttribute('data-visible',here);
  reel.toggleAttribute('data-controls',focus);
  if(s.controls.inert===focus)s.controls.inert=!focus;
- leavePoster(s,canMove?p:0);
+ if(opening)leavePoster(s,canMove?p:0);
  if(!s.i){
-  if(!here||p<.618)courier.hidden=true;
+  if((!here||p<.618)&&!courier.hidden)courier.hidden=true;
   if(!here&&s.bridging)bridge(s,0)
  }
  if(here&&canMove&&p>.152&&tail<.975)ambient(s);
@@ -330,10 +380,12 @@ function sample(s,r,force=false){
  s.completed=tail===1;
  if(s.current!==focus){s.current=focus;cancelAnimationFrame(progressId);progressId=requestAnimationFrame(()=>window.onScroll?.())}
  if(!here&&!force){window.airMail?.clear(s);return}
- shutter(s.matte,range(p,.004,.226),s.i);
- shutter(s.blade,range(p,.025,.25),s.i);
- shutter(s.picture,range(p,.054,.279),s.i);
- if(here){prepare(s.i);compose(s,p,tail)}
+ if(opening){
+  shutter(s.matte,range(p,.004,.226),s.i);
+  shutter(s.blade,range(p,.025,.25),s.i);
+  shutter(s.picture,range(p,.054,.279),s.i)
+ }
+ if(here){prepare(s.i);if(p>.31)closeup(s);compose(s,p,tail)}
  else window.airMail?.clear(s);
 }
 function sync(s){
@@ -392,7 +444,9 @@ function displayMeter(s,p){
  const v=range(p,.272,1);
  const m=drawings[s.i].findLastIndex(k=>p+.00001>=k[0]);
  const stage=Math.max(0,m);
- if(!s.sliding)s.slider.value=Math.round(v*1000);
+ const value=Math.round(v*1000);
+ if(!s.sliding&&s.meterValue!==value)s.slider.value=value;
+ s.meterValue=value;
  if(s.moment!==stage){
   s.moment=stage;
   const word=moments[s.i][stage];
@@ -406,7 +460,38 @@ function displayMeter(s,p){
  }
  buttonState(s)
 }
+// A slow connection must not consume the first seconds of a requested take.
+const buffering=el('div','film-wait');
+buffering.hidden=true;buffering.setAttribute('role','status');document.body.append(buffering);
+let queuedPlay=null;
+function resumeQueued(){
+ const q=queuedPlay;
+ if(!q||!q.ready||q.id!==session||musicDrawer.open)return;
+ queuedPlay=null;buffering.hidden=true;
+ if(document.hidden||$('dialog[open]'))return;
+ q.start()
+}
+function waitForFrames(s,start,switching=false){
+ if(s.filmReady)return false;
+ const q=queuedPlay={id:session,start,ready:false};
+ buffering.textContent='正在载入「'+s.c.title+'」…';buffering.hidden=false;
+ Promise.all([prepare(s.i),s.location]).then(([rig,back])=>{
+  s.filmReady=rig&&back;
+  if(queuedPlay!==q||q.id!==session)return;
+  if(!s.filmReady){
+   queuedPlay=null;buffering.hidden=true;
+   if(!rig)s.warmed=null;
+   if(!back)s.location=null;
+   stop();
+   say(switching?'「'+s.c.title+'」没加载好，请重新选择第 '+two(s.i+1)+' 幕':'分镜没加载好，请再点一次播放');
+   return
+  }
+  q.ready=true;resumeQueued()
+ });
+ return true
+}
 function stop(hold=false){
+ queuedPlay=null;buffering.hidden=true;
  const old=playing;
  if(hold===true&&old){park=old;park.queue=tour}
  else if(hold!==true){if(park)park.queue=false;park=null}
@@ -417,8 +502,9 @@ function stop(hold=false){
  if(old)buttonState(old)
 }
 function at(s,p,quick=true){
- const start=s.reel.getBoundingClientRect().top+scrollY-$('.bar').offsetHeight;
- const distance=s.reel.offsetHeight-s.h;
+ // ScrollTrigger already measures this on refresh and orientation change.
+ const start=s.scroller?.start??destY(s.reel);
+ const distance=s.dist||s.reel.offsetHeight-s.h;
  const y=start+clamp(p,0,1)*distance;
  window.scrollTo({top:y,behavior:'instant'});
  Stage.update();
@@ -443,7 +529,7 @@ function spliceTo(s,id,target=scenes[s.i+1],all=true){
   if(s.controls.inert===false)sel(s.reel,'.jump-cue').focus({preventScroll:true});
   return
  }
- prepare(target.i);
+ if(waitForFrames(target,()=>spliceTo(s,id,target,all),true))return;
  edit.hidden=false;
  edit.style.setProperty('--from',s.a.accent);
  edit.style.setProperty('--to',target.a.accent);
@@ -473,6 +559,7 @@ function spliceTo(s,id,target=scenes[s.i+1],all=true){
 function play(s,focus,from=null,all=false){
  stop();prepare(s.i);
  if(!canMove){scrollToTarget(s.a.key,true,true);return}
+ if(waitForFrames(s,()=>play(s,focus,from,all)))return;
  const id=session;
  if(from===null){
   const start=s.reel.getBoundingClientRect().top+scrollY-$('.bar').offsetHeight;
@@ -585,10 +672,13 @@ function marathon(i=0){
 function refresh(){
  if(!canMove||activePage<0)return;
  cancelAnimationFrame(refreshFrame);
- refreshFrame=requestAnimationFrame(()=>{scenes.forEach(sync);Stage.refresh()})
+ refreshFrame=requestAnimationFrame(()=>{
+  const s=scenes[activePage];if(!s?.scroller)return;
+  sync(s);s.scroller.refresh();settle()
+ })
 }
 function mountPage(i,transfer=false){
- clearTimeout(tracking);pendingPlace=null;cancelAnimationFrame(reflow);
+ clearTimeout(tracking);pendingPlace=null;cancelAnimationFrame(reflow);cancelAnimationFrame(refreshFrame);
  if(!transfer)stop();
  ambient(null);courier.hidden=true;
  const home=i<0;
@@ -597,7 +687,13 @@ function mountPage(i,transfer=false){
  for(const s of scenes){
   s.scroller?.kill();s.timeline?.kill();s.scroller=s.timeline=null;
   const hide=s.i!==i;
+  if(hide&&s.chapter.hidden&&s.row.hidden)continue;
   s.chapter.hidden=hide;s.row.hidden=hide;
+  if(hide&&s.w){
+   // Release full-screen backing stores between chapters on high-DPI phones.
+   s.canvas.width=s.canvas.height=s.figure.width=s.figure.height=1;
+   s.w=s.h=0;s.coverBox=null
+  }
   s.controls.inert=true;
   s.pin.inert=false;s.pin.classList.remove('covered');
   s.reel.removeAttribute('data-visible');s.reel.removeAttribute('data-controls');
@@ -607,7 +703,7 @@ function mountPage(i,transfer=false){
   s.previous.querySelector('.hero-zoom').style.transform='';
   if(hide)s.previous.querySelector('.headline').style.transform=''
  }
- if(i>=0){preloadRole(i);prepare(i)}
+ if(i>=0){preloadRole(i);prepare(i,false)}
  window.scrollTo({top:0,behavior:'instant'});
  rebuild(true)
 }
@@ -634,11 +730,13 @@ function rebuild(newPage=false){
   s.scroller=Stage.create({
    id:'side-b-'+s.a.key,animation:s.timeline,trigger:s.reel,
    start:()=>'top '+$('.bar').offsetHeight+'px',end:()=>'bottom '+$('.bar').offsetHeight+'px',
-   scrub:.43,invalidateOnRefresh:true,onRefresh:()=>sync(s)
+   scrub:.43,invalidateOnRefresh:true,onRefresh:()=>{
+    if(s.screen.offsetWidth!==s.w||s.screen.offsetHeight!==s.h||s.pin.offsetHeight!==s.holdHeight)sync(s)
+   }
   })
  }
  if(anchor)window.scrollTo({top:scrollY+anchor.getBoundingClientRect().top-offset,behavior:'instant'});
- if(canMove){Stage.refresh();settle()}
+ if(canMove){s.scroller.refresh();settle()}
  else leavePoster(s,0)
 }
 function current(){
@@ -693,13 +791,12 @@ function reanchor(){
   if(location.hash!==key||playing||splicing||$('dialog[open]')||$('.cutting'))return;
   scenes.forEach(sync);
   if(canMove)Stage.refresh();
-  restore(false,saved);markPlace()
+  restore(false,saved,true);markPlace()
  })
 }
 window.addEventListener('resize',reanchor);
 function stash(id){
  clearTimeout(tracking);pendingPlace=null;
- prepare(data.findIndex(a=>a.key===id.replace('cover/','')));
  if(volumes.current()===id)return;
  const origin=document.activeElement?.id||null;
  history.replaceState({...history.state,origin,...snapshot()},'',location.href)
@@ -725,14 +822,14 @@ function locate(i){
  else scrollToTarget(s.a.key,false,true);
  return true
 }
-function restore(focusTarget=true,saved=history.state){
+function restore(focusTarget=true,saved=history.state,preservePause=false){
  const mem=saved?.cinema,page=saved?.page;
  if(!mem&&!page)return false;
  const vol=mem?.i??(page.kind==='home'?-1:page.index<0?(page.cover??0):page.index);
  if(vol!==volumes.at(volumes.current()))return false;
  changeVolume(vol);
  clearTimeout(tracking);pendingPlace=null;
- stop();
+ stop(!!(preservePause&&park&&park.i===vol&&mem));
  let top=0,focus;
  if(mem&&canMove){
   const s=scenes[mem.i];if(!s)return false;
@@ -745,7 +842,7 @@ function restore(focusTarget=true,saved=history.state){
   focus=lobby
  }else if(page?.kind==='cover'||(!page?.kind&&page?.index<0)){
   const i=page.kind==='cover'?page.index:page.cover||0;
-  if(!issues[i])return false;preloadRole(i);prepare(i);
+  if(!issues[i])return false;preloadRole(i);prepare(i,false);
   top=destY(coverBase(i))+Math.min(page.offset||0,issues[i].el.offsetHeight-1);
   focus=issues[i].parts.title
  }else if(page?.index>=0){
@@ -763,8 +860,8 @@ function restore(focusTarget=true,saved=history.state){
 }
 function settle(){
  if(!canMove)return;
- Stage.update();
- for(const s of scenes)if(s.scroller){s.scroller.getTween()?.progress(1);s.timeline.progress(s.scroller.progress)}
+ const s=scenes[activePage];if(!s?.scroller)return;
+ Stage.update();s.scroller.getTween()?.progress(1);s.timeline.progress(s.scroller.progress)
 }
 window.motionDesk={lead:i=>leadIn(scenes[i]),mountPage,rebuild,locate,marathon,markPlace,stop,current,stash,restore,settle,prepare,artwork,frames:i=>drawings[i].slice(0,8).map(v=>v[1]),title:i=>spec[i].title,show:i=>selectTake(scenes[i])};
 for(const {i,parts} of issues){
@@ -778,7 +875,7 @@ for(const {i,parts} of issues){
 function leadIn(s){
  stop();
  if(!canMove){scrollToTarget(s.a.key,true,true);return}
- prepare(s.i);
+ if(waitForFrames(s,()=>leadIn(s)))return;
  const start=s.reel.getBoundingClientRect().top+scrollY-$('.bar').offsetHeight;
  const length=s.reel.offsetHeight-s.h;
  const target=start+[.428,.422,.356,.403][s.i]*length;
@@ -832,13 +929,13 @@ new MutationObserver(holdForMusic).observe(musicDrawer,{attributes:true,attribut
 musicDrawer.addEventListener('close',()=>{
  if(musicDrawer.open)return;
  const held=listeningCut;listeningCut=null;
- alignMusicShot(held);
+ alignMusicShot(held);resumeQueued();
  if(held?.tween&&held.id===session&&!document.hidden&&!$('dialog[open]')&&(held.tween===player||held.tween===cutPlayer))held.tween.resume();
 });
 for(let event of ['wheel','touchstart','pointerdown','keydown'])window.addEventListener(event,e=>{
  if(musicDrawer.open||e.target.closest?.('#music'))return;
  if(e.target.closest?.('[data-modal="music"],.qq-direct')&&(event==='pointerdown'||event==='touchstart'||event==='keydown'&&['Enter',' '].includes(e.key)))return;
- if(!playing){if(player||cutPlayer)stop();return}
+ if(!playing){if(player||cutPlayer||queuedPlay)stop();return}
  const control=e.target.closest?.('.reprise,.take-strip,.still-frame');
  if(control&&(event==='pointerdown'||event==='touchstart'||event==='keydown'&&['Enter',' '].includes(e.key)))return;
  if(event==='pointerdown'&&e.target===playing.picture)return;
@@ -851,15 +948,17 @@ window.addEventListener('pageshow',()=>{if(canMove)refresh()});
 root.removeAttribute('data-boot');
 mountPage(activePage);
 if('ResizeObserver'in window){
- const dimensions=new WeakMap();
  const observer=new ResizeObserver(entries=>{
-  let resized=false;
-  for(const e of entries){
-   const {width,height}=e.contentRect,last=dimensions.get(e.target);
-   if(!last||last[0]!==width||last[1]!==height)resized=true;
-   dimensions.set(e.target,[width,height])
+  const s=scenes[activePage];if(!s)return;
+  // Changing acts sends both hidden (zero) and newly shown boxes. These
+  // were just measured by rebuild, so don't refresh a second time.
+  for(const {target,contentRect:{width,height}} of entries){
+   if(!width||!height||target!==s.pin&&target!==s.screen)continue;
+   const h=target===s.pin?s.holdHeight:s.h;
+   if(Math.abs(h-height)<1&&Math.abs(s.w-width)<1)continue;
+   if(canMove)refresh();else sync(s);
+   break
   }
-  if(resized){if(canMove)refresh();else scenes.forEach(sync)}
  });
  scenes.forEach(s=>{observer.observe(s.pin);observer.observe(s.screen)})
 }else addEventListener('resize',()=>{if(canMove)refresh();else scenes.forEach(sync)});

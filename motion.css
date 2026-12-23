@@ -35,7 +35,7 @@
 .runway{isolation:isolate}
 .hold{z-index:1}
 .reel{z-index:2;pointer-events:none;user-select:none;--chalk:#fffafa;--screen-black:#100f16}
-.projector{height:var(--frame-h);width:100%;overflow:hidden;isolation:isolate;pointer-events:none}
+.projector{height:var(--frame-h);width:100%;overflow:hidden;overflow:clip;isolation:isolate;pointer-events:none}
 .animated-edition .hold{position:sticky;top:calc(100svh - var(--hold-height,var(--frame-h)));min-height:var(--frame-h)}
 .animated-edition .hold>.chapter{min-height:var(--frame-h)}
 .animated-edition .reel{height:calc(var(--travel) + var(--frame-h));margin-top:calc(-1 * var(--frame-h))}
@@ -48,7 +48,7 @@
 .cut{clip-path:inset(100% 0 0)}
 .matte{background:#100f16}
 .inkblade{background:var(--accent)}
-.exposure{isolation:isolate;overflow:hidden;background:#100f16}
+.exposure{isolation:isolate;overflow:hidden;overflow:clip;background:#100f16}
 .scenery{transform-origin:center;overflow:hidden}
 .distant{display:block;object-fit:cover;width:100%;height:100%;object-position:54% 52%}
 .reel .light{background:linear-gradient(95deg,#4e142526,transparent 48%),linear-gradient(0deg,#100c1c78,transparent 41%)}
