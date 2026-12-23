@@ -1,8 +1,8 @@
 # B 面 · 试听室
 
-[打开试听室](https://starfalll521.github.io/b-side/)　·　[博客](https://starfalll521.github.io/b-side/blog/)　·　[资源库](https://starfalll521.github.io/b-side/library/)　·　[作品](https://starfalll521.github.io/b-side/works/)　·　[关于我](https://starfalll521.github.io/b-side/about/)
+[打开试听室](https://starfalll521.github.io/)　·　[博客](https://starfalll521.github.io/blog/)　·　[资源库](https://starfalll521.github.io/library/)　·　[作品](https://starfalll521.github.io/works/)　·　[关于我](https://starfalll521.github.io/about/)
 
-[![唱片店里的四人，前景是转动的黑胶唱片](assets/booth.webp)](https://starfalll521.github.io/b-side/)
+[![唱片店里的四人，前景是转动的黑胶唱片](assets/booth.webp)](https://starfalll521.github.io/)
 
 一间可以逛的唱片店，也是一本个人杂志。点一下黑胶放首歌，选一个人物走进她的章节。想把四幕从头看到尾，可以点右下角的「连播四幕」。
 
